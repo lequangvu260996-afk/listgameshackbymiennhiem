@@ -1,10 +1,28 @@
 <!DOCTYPE html>
+<!--
+================================================================================
+  MỤC LỤC FILE (dùng Ctrl+F để nhảy nhanh)
+  ==============================================================================
+  PHẦN 1: CSS / GIAO DIỆN
+  PHẦN 2: KHUNG TRANG (header, ngân hàng, tab, bộ lọc, ô tìm kiếm)
+  PHẦN 3: DANH SÁCH GAME TIẾNG VIỆT  (thêm game mới ở đây)
+  PHẦN 4: DANH SÁCH GAME TIẾNG ANH
+  PHẦN 5: FOOTER
+  PHẦN 6: JAVASCRIPT
+================================================================================
+-->
+
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Miễn Nhiễm's Bộ sưu tập game mod</title>
- <style>
+ 
+<!-- ======================================================================
+     PHẦN 1: CSS / GIAO DIỆN
+     Toàn bộ giao diện, màu neon, bố cục game.
+     ====================================================================== -->
+<style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     
     /* =========================================================
@@ -635,6 +653,12 @@
 
   <canvas id="neon-canvas"></canvas>
 
+  
+<!-- ======================================================================
+     PHẦN 2: KHUNG TRANG
+     Header, thông tin ngân hàng, tab ngôn ngữ, tab nội dung, bộ lọc và ô tìm kiếm.
+     ====================================================================== -->
+
   <header>
     <h1>Miễn Nhiễm's Bộ sưu tập game mod</h1>
     <div class="bank-info">
@@ -655,11 +679,10 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn" onclick="openTab('new-hacks')" data-lang-vn="List Game Mod" data-lang-eng="Games Description">List Game Mod</button>
+    <button class="tab-btn active" onclick="openTab('new-hacks')" data-lang-vn="List Game Mod" data-lang-eng="Games Description">List Game Mod</button>
     <button class="tab-btn" onclick="openTab('income')" data-lang-vn="Dạy hack game" data-lang-eng="Teach Game Hacking">Dạy hack game</button>
     
   </div>
-
 
     
   <div id="income" class="tab-content">
@@ -728,7 +751,7 @@
     </div>
   </div>
 
-    <div id="new-hacks" class="tab-content">
+    <div id="new-hacks" class="tab-content active">
     <div class="filter-search-container">
       <div class="filter-group">
         <button id="categoryToggle" data-lang-vn="Bộ lọc thể loại" data-lang-eng="Filter by Genre">Bộ lọc thể loại</button>
@@ -760,185 +783,43 @@
     <div class="no-results" id="noResultsVN">Không tìm thấy kết quả nào!</div>
     <div class="no-results" id="noResultsENG" style="display:none;">No matching found!</div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <div id="new-hacks-vn">
-  <div class="new-game-item collapsed" data-game-name="Hunters Origin" data-category="Nhập vai,RPG,Nhiều người chơi,Multiplayer">
+    
+<!-- ======================================================================
+     PHẦN 3: DANH SÁCH GAME TIẾNG VIỆT
+     Thêm game mới: copy khối MẪU ở trên, dán ngay sau dòng <div id="new-hacks-vn">.
+     ====================================================================== -->
+<!--
+================================================================================
+  MẪU THÊM GAME MỚI (copy khối bên dưới, dán ngay sau <div id="new-hacks-vn">)
+  ==============================================================================
+  - data-game-name : tên dùng để tìm kiếm (không dấu cũng tìm được)
+  - data-category  : các thể loại, cách nhau bằng dấu phẩy
+  - Nhớ đổi ngày đăng, tên ảnh và video cho đúng tên file.
+================================================================================
+<div class="new-game-item collapsed" data-game-name="TÊN GAME" data-category="Nhập vai,RPG">
+  <div class="game-header">
+    <div class="game-title-date neon-yellow">TÊN GAME (Ngày đăng: dd-mm-yyyy)</div>
+    <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
+  </div>
+  <div class="game-content">
+    <img loading="lazy" src="TÊN_FILE_ẢNH.jpg" alt="TÊN GAME" class="game-image">
+    <div class="description-toggle neon-green" onclick="toggleDescription('ten-game-desc-vn')">
+      Mô tả chi tiết (Nhấn để mở/đóng)
+    </div>
+    <div id="ten-game-desc-vn" class="description-content">
+      <strong>+ Lối chơi</strong><br>
+      Mô tả game ở đây...<br><br>
+      <strong>+ Hack</strong><br>
+      - Buff Kim Cương<br>
+      - Gói nạp
+    </div>
+    <div class="video-title neon-green">Video tham khảo lối chơi</div>
+    <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/VIDEO_ID" title="TÊN GAME Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+</div>
+-->
+<div id="new-hacks-vn">
+<div class="new-game-item collapsed" data-game-name="Hunters Origin" data-category="Nhập vai,RPG,Nhiều người chơi,Multiplayer">
     <div class="game-header">
       <div class="game-title-wrapper">
         <div class="game-title-date neon-yellow">Hunters Origin (Ngày đăng: 25-11-2026)</div>
@@ -977,9 +858,9 @@
       <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/YE7cVTG9RhY" title="Hunters Origin Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
   </div>
-</div>
 
-    <div class="new-game-item collapsed" data-game-name="Hero Dino" data-category="Nhàn rỗi,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Hero Dino" data-category="Nhàn rỗi,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Hero Dino (Ngày đăng: 21-11-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -1034,7 +915,6 @@
     <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/Lg10Rs5U9wQ" title="Hero Dino Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-
 <div class="new-game-item collapsed" data-game-name="Stickman Defense Survival TD" data-category="Chiến thuật,Strategy,Thủ thành,Tower Defense">
   <div class="game-header">
     <div class="game-title-wrapper">
@@ -1084,7 +964,8 @@
   </div>
 </div>
 
-        <div class="new-game-item collapsed" data-game-name="Boomerang RPG" data-category="Nhập vai,RPG,Nhàn rỗi,Idle RPG,Nhiều người chơi,Multiplayer">
+        
+<div class="new-game-item collapsed" data-game-name="Boomerang RPG" data-category="Nhập vai,RPG,Nhàn rỗi,Idle RPG,Nhiều người chơi,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Boomerang RPG (Ngày đăng: 16-11-2026)</div>
@@ -2973,7 +2854,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/8B-Ar_Y-2YE" title="Animal Hunter Wild Sniper Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Atlantis Invaders" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action">
+        
+<div class="new-game-item collapsed" data-game-name="Atlantis Invaders" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Chiến Cơ Huyền Thoại (Ngày đăng: 8-7-2026)</div>
@@ -3016,7 +2898,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/m2exFhzcCPc" title="Chiến Cơ Huyền Thoại Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Dragon Wings" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action, Nhập vai, RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Dragon Wings" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action, Nhập vai, RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dragon Wings (Ngày đăng: 6-7-2026)</div>
@@ -3055,7 +2938,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/I7gXCucCUKY" title="Dragon Wings Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Backpack Brawl" data-category="Chiến thuật, Strategy, Nhiều người chơi, Multiplayer, Xếp hình, Puzzle">
+    
+<div class="new-game-item collapsed" data-game-name="Backpack Brawl" data-category="Chiến thuật, Strategy, Nhiều người chơi, Multiplayer, Xếp hình, Puzzle">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Backpack Brawl (Ngày đăng: 5-7-2026)</div>
@@ -3090,7 +2974,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/rW5o1KtRO9I" title="Backpack Brawl Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Three Kingdoms Grand Strategy" data-category="Chiến thuật, Strategy, Đánh theo lượt, Turn-based, Tam quốc, Three Kingdoms">
+    
+<div class="new-game-item collapsed" data-game-name="Three Kingdoms Grand Strategy" data-category="Chiến thuật, Strategy, Đánh theo lượt, Turn-based, Tam quốc, Three Kingdoms">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Three Kingdoms Grand Strategy (Ngày đăng: 4-7-2026)</div>
@@ -3123,7 +3008,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/cLDzutoE_mg" title="Three Kingdoms Grand Strategy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Arcana Twilight" data-category="Mô phỏng, Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Arcana Twilight" data-category="Mô phỏng, Simulation">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Arcana Twilight (Ngày đăng: 3-7-2026)</div>
@@ -3157,7 +3043,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/auXOGhkSP1Y" title="Arcana Twilight Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Backpack Legend" data-category="Nhập vai, RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Backpack Legend" data-category="Nhập vai, RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Backpack Legend (Ngày đăng: 2-7-2026)</div>
@@ -3191,7 +3078,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/KfvpKhOE6-U" title="Backpack Legend Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Skull Hero: XP Farm" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Skull Hero: XP Farm" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Skull Hero: XP Farm (Ngày đăng: 1-7-2026)</div>
@@ -3227,7 +3115,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/x6bO8rmScMg" title="Skull Hero: XP Farm Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Box Head (Premium)" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Box Head (Premium)" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Box Head (Premium) (Ngày đăng: 30-6-2026)</div>
@@ -3264,7 +3153,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/0CMx1Rx3lgs" title="Box Head Premium Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Shadow Knight" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Chặt chém, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Shadow Knight" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Chặt chém, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Shadow Knight (Ngày đăng: 29-6-2026)</div>
@@ -3299,7 +3189,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/hyEF1kr8Olg" title="Shadow Knight Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Ghost Hunter Idle" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Nhàn rỗi, Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Ghost Hunter Idle" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Nhàn rỗi, Idle RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Ghost Hunter Idle (Ngày đăng: 28-6-2026)</div>
@@ -3338,7 +3229,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/mYAHEo9GpDY" title="Ghost Hunter Idle Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="DevilBook" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="DevilBook" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">DevilBook (Ngày đăng: 25-6-2026)</div>
@@ -3374,7 +3266,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/PSG2Plv_-v4" title="DevilBook Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="God Rivals" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="God Rivals" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">God Rivals (Ngày đăng: 24-6-2026)</div>
@@ -3409,7 +3302,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/IGSoaRRFqAA" title="God Rivals Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Revenants Soul" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Revenants Soul" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Revenants Soul (Ngày đăng: 18-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3441,7 +3335,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/KwAEdVC0pdU" title="Revenants Soul Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Dungeon Slasher" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Dungeon Slasher" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dungeon Slasher (Ngày đăng: 8-6-2026)</div>
@@ -3471,7 +3366,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/L0_PVSLgPVQ" title="Dungeon Slasher Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Football X Online" data-category="Bóng đá">
+    
+<div class="new-game-item collapsed" data-game-name="Football X Online" data-category="Bóng đá">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Football X Online (Ngày đăng: 7-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3511,7 +3407,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/km2XgD4hvrI" title="Football X Online Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Swamp Attack 2" data-category="Nhập vai,RPG,Bắn súng , FPS">
+    
+<div class="new-game-item collapsed" data-game-name="Swamp Attack 2" data-category="Nhập vai,RPG,Bắn súng , FPS">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Swamp Attack 2 (Ngày đăng: 6-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3551,7 +3448,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/-Ppgs0-yHlE" title="Swamp Attack 2 Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Shades Shadow Fight" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Shades Shadow Fight" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Shades Shadow Fight (Ngày đăng: 5-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3582,7 +3480,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/IyOZqlVj0r8" title="Shades Shadow Fight Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Riftbuster" data-category="Bắn súng,Nhiều người chơi,Nhập vai,FPS,Multiplayer,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Riftbuster" data-category="Bắn súng,Nhiều người chơi,Nhập vai,FPS,Multiplayer,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Riftbuster (Ngày đăng: 2-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3614,7 +3513,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/5AwKFljEnB8" title="Riftbuster Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Evil Tower" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Evil Tower" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Evil Tower (Ngày đăng: 1-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3646,7 +3546,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/2lsGnPBNHHk" title="Evil Tower Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Huyền Thoại Diêm La" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Huyền Thoại Diêm La" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Huyền Thoại Diêm La (Ngày đăng: 30-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3678,7 +3579,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/8BaijCmRnJI" title="Huyền Thoại Diêm La Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Trở về tuổi thơ" data-category="Mô phỏng ,Simulation ">
+    
+<div class="new-game-item collapsed" data-game-name="Trở về tuổi thơ" data-category="Mô phỏng ,Simulation ">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Trở về tuổi thơ (Ngày đăng: 28-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3709,7 +3611,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/3fjhdV53lvA" title="Return To Childhood Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Stickman Vs Monster" data-category="Nhàn rỗi,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Stickman Vs Monster" data-category="Nhàn rỗi,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Stickman Vs Monster (Ngày đăng: 27-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3741,7 +3644,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/S1disgqeOqs" title="Stickman Vs Monster Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Pixel Guardian" data-category="Nhàn rỗi,Nhiều người chơi,Chiến thuật,Idle RPG,Multiplayer,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Pixel Guardian" data-category="Nhàn rỗi,Nhiều người chơi,Chiến thuật,Idle RPG,Multiplayer,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Pixel Guardians (Ngày đăng: 25-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3773,7 +3677,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/MfCy-1hRsF8" title="Pixel Guardians Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Rent Please" data-category="Mô phỏng,Nhàn rỗi,Simulation,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Rent Please" data-category="Mô phỏng,Nhàn rỗi,Simulation,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Rent Please (Ngày đăng: 24-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3806,7 +3711,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/_oa-Xu3qH-A" title="Rent Please Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Draft Showdown" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Draft Showdown" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Draft Showdown (Ngày đăng: 23-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -3840,7 +3746,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/Nps4sp5LnSY" title="Draft Showdown Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div id="darkclan-vn" class="new-game-item collapsed" data-game-name="Dark Clan" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer">
+        
+<div id="darkclan-vn" class="new-game-item collapsed" data-game-name="Dark Clan" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dark Clan (Ngày đăng: 21-5-2026)</div>
@@ -3872,7 +3779,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/yC2eyzBCRdA" title="Dark Clan Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Immortal Rising 2" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,RPG,Idle RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Immortal Rising 2" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,RPG,Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Immortal Rising 2 (Ngày đăng: 16-5-2026)</div>
@@ -3898,7 +3806,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/S9NEZ9BA9jM" title="Immortal Rising 2 Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Avalar (Premium)" data-category="Nhập vai,Chặt chém,RPG,Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Avalar (Premium)" data-category="Nhập vai,Chặt chém,RPG,Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Avalar (Premium) (Ngày đăng: 14-5-2026)</div>
@@ -3928,7 +3837,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/JIL0Top6GqE" title="Avalar Premium Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Dead Target" data-category="Nhập vai,Bắn súng,RPG,FPS">
+    
+<div class="new-game-item collapsed" data-game-name="Dead Target" data-category="Nhập vai,Bắn súng,RPG,FPS">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dead Target (Ngày đăng: 11-5-2026)</div>
@@ -3958,7 +3868,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/qavbdetuCQg" title="Dead Target Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="GrimGuard Tactics" data-category="Chiến thuật,Nhập vai,Đánh theo lượt,Nhiều người chơi,Strategy,RPG,Turn-based,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="GrimGuard Tactics" data-category="Chiến thuật,Nhập vai,Đánh theo lượt,Nhiều người chơi,Strategy,RPG,Turn-based,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">GrimGuard Tactics (Ngày đăng: 9-5-2026)</div>
@@ -3990,7 +3901,8 @@
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/FSdSsfO1I9I" title="GrimGuard Tactics Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="We Are Warriors" data-category="Chiến thuật,Thủ thành, Nhiều người chơi,Strategy,Tower Defense, Multiplayer">
+        
+<div class="new-game-item collapsed" data-game-name="We Are Warriors" data-category="Chiến thuật,Thủ thành, Nhiều người chơi,Strategy,Tower Defense, Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">We Are Warriors (Ngày đăng: 18-11-2026)</div>
@@ -4023,7 +3935,8 @@
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/dul-X__vfKY" title="We Are Warriors Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" 
+    
+<div class="new-game-item collapsed" 
 data-game-name="Polygon Fantasy" 
 data-category="Nhập vai,RPG">
 
@@ -4071,7 +3984,8 @@ data-category="Nhập vai,RPG">
 
   </div>
 </div>
-    <div class="new-game-item collapsed" 
+    
+<div class="new-game-item collapsed" 
 data-game-name="Keep The Crown" 
 data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 
@@ -4122,7 +4036,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   </div>
 </div>
 
-    <div class="new-game-item collapsed" data-game-name="Castle Clasher" data-category="Thủ thành, Nhiều người chơi,Tower Defense, Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Castle Clasher" data-category="Thủ thành, Nhiều người chơi,Tower Defense, Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Castle Clasher (Ngày đăng: 22-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4173,7 +4088,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/ICT7MleDkOE" title="Castle Clasher Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Arrow Quest" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Arrow Quest" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Arrow Quest (Ngày đăng: 20-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4219,7 +4135,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/vf5tCZHObG0" title="Arrow Quest Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Anh Em Nguyên Thủy" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,RPG,Idle RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Anh Em Nguyên Thủy" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,RPG,Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Anh Em Nguyên Thủy (Ngày đăng: 18-4-2026)</div>
@@ -4263,7 +4180,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/-OmRb8qKiHo" title="Anh Em Nguyên Thủy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Legend Of Slime" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,Idle RPG,RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Legend Of Slime" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,Idle RPG,RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Legend of Slime (Ngày đăng: 17-4-2026) </div>
@@ -4305,7 +4223,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/oXgtFQk266g" title="Legend of Slime Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Mèo & Súp" data-category="Nhàn rỗi,Idle RPG,Mô phỏng,Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Mèo & Súp" data-category="Nhàn rỗi,Idle RPG,Mô phỏng,Simulation">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Mèo & Súp (Ngày đăng: 16-4-2026) </div>
@@ -4353,7 +4272,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/d-xYb1tvwxU" title="Mèo & Súp Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Immortal Rising" data-category="Nhiều người chơi,Multiplayer,Nhập vai,Nhàn rỗi,RPG,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Immortal Rising" data-category="Nhiều người chơi,Multiplayer,Nhập vai,Nhàn rỗi,RPG,Idle RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Immortal Rising (Ngày đăng: 15-4-2026) </div>
@@ -4396,7 +4316,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/LB46BFWK3rk" title="Immortal Rising Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Punko Tower Defense" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+        
+<div class="new-game-item collapsed" data-game-name="Punko Tower Defense" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Punko Tower Defense (Ngày đăng: 12-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4435,7 +4356,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/6gXIwEgea5g" title="Punko Tower Defense Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Anh hùng trỗi dậy" data-category="Nhập vai,Nhiều người chơi,Nhàn rỗi,RPG,Multiplayer,Idle">
+    
+<div class="new-game-item collapsed" data-game-name="Anh hùng trỗi dậy" data-category="Nhập vai,Nhiều người chơi,Nhàn rỗi,RPG,Multiplayer,Idle">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Anh hùng trỗi dậy (Ngày đăng: 11-4-2026)</div>
@@ -4477,7 +4399,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/8Esi2Yxgrng" title="Anh hùng trỗi dậy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Ghost Invasion" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Ghost Invasion" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Ghost Invasion (Ngày đăng: 10-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4518,7 +4441,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/9NmzGSWOmec" title="Ghost Invasion Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Era Of Magic Wars" data-category="Đánh theo lượt,Chiến thuật,Turn-based,Strategy">
+        
+<div class="new-game-item collapsed" data-game-name="Era Of Magic Wars" data-category="Đánh theo lượt,Chiến thuật,Turn-based,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Era Of Magic Wars (Ngày đăng: 4-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4551,7 +4475,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/kglb_E4Gsy4" title="Era Of Magic Wars Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-           <div class="new-game-item collapsed" data-game-name="Cup Heroes" data-category="Nhập vai,RPG">
+           
+<div class="new-game-item collapsed" data-game-name="Cup Heroes" data-category="Nhập vai,RPG">
   <div class="game-header">
 <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Cup Heroes (Ngày đăng: 23-2-2026)</div>
@@ -4600,7 +4525,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/90ZJt--wp8c" title="Cup Heroes Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Tap Dragon: Little Knight Luna" data-category="Idle RPG,Multiplayer,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="Tap Dragon: Little Knight Luna" data-category="Idle RPG,Multiplayer,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Tap Dragon: Little Knight Luna (Ngày đăng: 10-3-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4652,7 +4578,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/41tXKV-iYbs" title="Tap Dragon: Little Knight Luna Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Subway Surfers City" data-category="Endless Runner">
+        
+<div class="new-game-item collapsed" data-game-name="Subway Surfers City" data-category="Endless Runner">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Subway Surfers City (Ngày đăng: 7-3-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4690,7 +4617,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/tzXoTnqC-GQ" title="Subway Surfers City Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Spin Spin Defense" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Spin Spin Defense" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Quay Quay Phòng Thủ (Ngày đăng: 26-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4727,7 +4655,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/Wzbi2Uf7avI" title="Quay Quay Phòng Thủ Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Grim Defender" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Grim Defender" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Grim Defender (Ngày đăng: 24-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4761,7 +4690,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/9e3N4VbkYMg" title="Grim Defender Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Star Blaster" data-category="Roguelike,Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Star Blaster" data-category="Roguelike,Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Star Blaster (Ngày đăng: 19-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4800,7 +4730,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/yGW4yTAQppo" title="Star Blaster Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-      <div class="new-game-item collapsed" data-game-name="Hello Nhà Trọ Trong Mơ" data-category="Simulation">
+      
+<div class="new-game-item collapsed" data-game-name="Hello Nhà Trọ Trong Mơ" data-category="Simulation">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Hello Nhà Trọ Trong Mơ (Ngày đăng: 16-2-2026)</div>
@@ -4839,7 +4770,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/xODnSHRSMiU" title="Hello Nhà Trọ Trong Mơ Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-            <div class="new-game-item collapsed" data-game-name="Titan Slayer" data-category="Idle RPG,Multiplayer">
+            
+<div class="new-game-item collapsed" data-game-name="Titan Slayer" data-category="Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow"> Titan Slayer (Ngày đăng: 12-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4877,7 +4809,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   </div>
 </div>
 
-      <div class="new-game-item collapsed" data-game-name="Arcana Tactics" data-category="Strategy,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="Arcana Tactics" data-category="Strategy,Multiplayer">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Arcana Tactics (Ngày đăng: 7-2-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4915,7 +4848,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
       </div>
 
       
-      <div class="new-game-item collapsed" data-game-name="Tower War" data-category="Multiplayer,Strategy,Tower Defense">
+      
+<div class="new-game-item collapsed" data-game-name="Tower War" data-category="Multiplayer,Strategy,Tower Defense">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Tower War (Ngày đăng: 26-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4948,7 +4882,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="DDDigger" data-category="Simulation">
+      
+<div class="new-game-item collapsed" data-game-name="DDDigger" data-category="Simulation">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> DDDigger (Ngày đăng: 23-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -4981,7 +4916,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="Merge Girl Idle" data-category="Idle RPG,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="Merge Girl Idle" data-category="Idle RPG,Multiplayer">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Merge Girl Idle (Ngày đăng: 19-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5014,7 +4950,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="ExoMiner" data-category="Simulation,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="ExoMiner" data-category="Simulation,Multiplayer">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> ExoMiner (Ngày đăng: 16-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5041,7 +4978,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="Fortress Merge" data-category="Strategy,Tower Defense">
+      
+<div class="new-game-item collapsed" data-game-name="Fortress Merge" data-category="Strategy,Tower Defense">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Fortress Merge (Ngày đăng: 5-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5076,7 +5014,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="Color Clash Arena" data-category="Strategy">
+      
+<div class="new-game-item collapsed" data-game-name="Color Clash Arena" data-category="Strategy">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Color Clash Arena (Ngày đăng: 2-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5104,7 +5043,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/hk6-_B2ICW4" title="Color Clash Arena Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       </div>
-      <div class="new-game-item collapsed" data-game-name="Undead Slayer" data-category="Sinh tồn,Nhập vai,Survival,RPG">
+      
+<div class="new-game-item collapsed" data-game-name="Undead Slayer" data-category="Sinh tồn,Nhập vai,Survival,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Undead Slayer (Ngày đăng: 21-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5157,7 +5097,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/dFt3KzxdVBo" title="Undead Slayer Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Hex Warrior" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Hex Warrior" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
     <div class="game-header">
 <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Hex Warrior (Ngày đăng: 20-12-2025)</div>
@@ -5211,8 +5152,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Epic King Heroes" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Epic King Heroes" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Epic King Heroes (Ngày đăng: 17-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5255,8 +5196,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="What Duck" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="What Duck" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">What Duck (Ngày đăng: 14-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5314,8 +5255,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Tower King" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Tower King" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Tower King (Ngày đăng: 4-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5362,8 +5303,6 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/FefUHVTTLOw" title="Tower King Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-
-
 <div class="new-game-item collapsed" data-game-name="Archmagic Survivors TD" data-category="Chiến thuật,Nhập vai,Strategy,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Archmagic Survivors TD (Ngày đăng: 1-12-2025)</div>
@@ -5400,8 +5339,8 @@ data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Summoner's Greed" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Summoner's Greed" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
 
 <div class="game-header">
 <div class="game-title-date neon-yellow">Summoner's Greed (Ngày đăng: 23-11-2025)</div>
@@ -5451,8 +5390,8 @@ Lựa chọn từ hàng chục quái vật và anh hùng độc đáo với các
 </div>
 </div>
 
-
-    <div class="new-game-item collapsed"
+    
+<div class="new-game-item collapsed"
 data-game-name="Beam of Magic"
 data-category="Nhập vai,Nhiều người chơi,RPG,Multiplayer">
 
@@ -5506,8 +5445,8 @@ Chơi cùng người chơi khác hoặc bạn bè để nâng trải nghiệm l�
 </div>
 </div>
 
-
-    <div class="new-game-item collapsed"
+    
+<div class="new-game-item collapsed"
 data-game-name="Epic Trio"
 data-category="Nhập vai,RPG">
 
@@ -5560,9 +5499,8 @@ Có thể chơi mọi lúc mọi nơi mà không cần internet, không quảng 
 </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Forest Island" data-category="Simulation,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Forest Island" data-category="Simulation,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Forest Island (Ngày đăng: 8-11-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5624,8 +5562,8 @@ Hòn đảo vẫn tiếp tục phát triển ngay cả khi bạn không chơi.<b
   </div>
 </div>
 
-
-   <div class="new-game-item collapsed" data-game-name="King Of Defense" data-category="Strategy,Tower Defense,Nhập vai">
+   
+<div class="new-game-item collapsed" data-game-name="King Of Defense" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">King Of Defense (Ngày đăng: 26-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5671,9 +5609,8 @@ Giống như các trò chơi thủ thành khác, King of Defense luôn đề cao
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="King Of Defense 2" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="King Of Defense 2" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">King Of Defense 2 (Ngày đăng: 23-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5725,9 +5662,8 @@ Trở thành anh hùng bảo vệ vương quốc của bạn bằng những chi�
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="King Of Defense 3&5" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="King Of Defense 3&5" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">King Of Defense 3&5 (Ngày đăng: 20-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5777,8 +5713,8 @@ Game không chỉ là một tựa game thủ thành cổ điển mà còn kết 
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Empire Defender" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="Empire Defender" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Empire Defender (Ngày đăng: 11-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5811,16 +5747,14 @@ Mục tiêu của bạn là xây dựng chiến thuật riêng để bảo vệ 
 • Tài nguyên (Android + iOS)<br>
 • Gói nạp (Android)<br><br>
 
-
 <div class="video-title neon-green">Video tham khảo lối chơi</div>
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/POise-1IG9c" title="Empire Defender Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Tower Conquest" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Tower Conquest" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Tower Conquest (Ngày đăng: 20-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5862,9 +5796,8 @@ Ngoài ra còn có nhiều loại tháp phòng thủ mạnh mẽ với khả nă
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Shadow Adventure" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Shadow Adventure" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Shadow Adventure (Ngày đăng: 15-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5906,9 +5839,8 @@ Shadow Adventure: RPG Journey mời bạn khám phá vương quốc của sức 
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Squad Alpha" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Squad Alpha" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Squad Alpha (Ngày đăng: 14-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -5946,9 +5878,8 @@ Game có hơn 200 màn chơi, nhiều trùm thử thách và hơn 30 loại vũ 
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Lucky Guy" data-category="Nhập vai,Thủ thành,Chiến thuật,RPG,Tower Defense,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Lucky Guy" data-category="Nhập vai,Thủ thành,Chiến thuật,RPG,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Lucky Guy (Ngày đăng: 13-9-2025) </div>
@@ -5995,10 +5926,8 @@ Game có nhiều anh hùng với kỹ năng riêng, hệ thống nâng cấp pho
   </div>
 </div>
 
-
-
-
-    <div class="new-game-item collapsed" data-game-name="Alien Creeps TD" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Alien Creeps TD" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Alien Creeps TD (Ngày đăng: 7-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -6036,10 +5965,8 @@ Game có hơn 50 cấp độ, nhiều chế độ chơi thử thách và hệ th
   </div>
 </div>
 
-
-
-
-    <div class="new-game-item collapsed" data-game-name="Idle Magic Academy" data-category="Mô phỏng,Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Idle Magic Academy" data-category="Mô phỏng,Simulation">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Idle Magic Academy (Ngày đăng: 4-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
@@ -6082,368 +6009,17 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
   </div>
 </div>
 
-
-
-
-
-
-
-    </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <div id="new-hacks-eng" style="display:none;">
-    <div id="new-hacks-eng" style="display:none;">
-  <div class="new-game-item collapsed" data-game-name="Hunters Origin" data-category="Nhập vai,RPG,Nhiều người chơi,Multiplayer">
+    
+
+    
+</div>
+
+<!-- ======================================================================
+     PHẦN 4: DANH SÁCH GAME TIẾNG ANH
+     Bản dịch tiếng Anh của từng game. Giữ đúng thứ tự với phần tiếng Việt.
+     ====================================================================== -->
+<div id="new-hacks-eng" style="display:none;">
+<div class="new-game-item collapsed" data-game-name="Hunters Origin" data-category="Nhập vai,RPG,Nhiều người chơi,Multiplayer">
     <div class="game-header">
       <div class="game-title-wrapper">
         <div class="game-title-date neon-yellow">Hunters Origin (Release date: 25-11-2026)</div>
@@ -6487,9 +6063,9 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
       <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/YE7cVTG9RhY" title="Hunters Origin Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
   </div>
-</div>
 
-    <div class="new-game-item collapsed" data-game-name="Hero Dino" data-category="Nhàn rỗi,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Hero Dino" data-category="Nhàn rỗi,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Hero Dino (Release date: 21-11-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -6543,8 +6119,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
     <div class="video-title neon-green">Gameplay Video</div>
     <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/Lg10Rs5U9wQ" title="Hero Dino Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
-
-    <div class="new-game-item collapsed" data-game-name="Stickman Defense Survival TD" data-category="Chiến thuật,Strategy,Thủ thành,Tower Defense">
+</div>
+<div class="new-game-item collapsed" data-game-name="Stickman Defense Survival TD" data-category="Chiến thuật,Strategy,Thủ thành,Tower Defense">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Stickman Defense Survival TD (Posted: 18-11-2026)</div>
@@ -6593,7 +6169,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
   </div>
 </div>
 
-    <div class="new-game-item collapsed" data-game-name="Boomerang RPG" data-category="Nhập vai,RPG,Nhàn rỗi,Idle RPG,Nhiều người chơi,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Boomerang RPG" data-category="Nhập vai,RPG,Nhàn rỗi,Idle RPG,Nhiều người chơi,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Boomerang RPG (Release date: 16-11-2026)</div>
@@ -8449,7 +8026,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/8B-Ar_Y-2YE" title="Animal Hunter Wild Sniper Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Atlantis Invaders" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action">
+        
+<div class="new-game-item collapsed" data-game-name="Atlantis Invaders" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Atlantis Invaders (Release date: 8-7-2026)</div>
@@ -8491,7 +8069,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/m2exFhzcCPc" title="Atlantis Invaders Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Dragon Wings" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action, Nhập vai, RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Dragon Wings" data-category="Bắn máy bay, Air Plane Shooting, Hành động, Action, Nhập vai, RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dragon Wings (Release date: 6-7-2026)</div>
@@ -8530,7 +8109,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/I7gXCucCUKY" title="Dragon Wings Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Backpack Brawl" data-category="Chiến thuật, Strategy, Nhiều người chơi, Multiplayer, Xếp hình, Puzzle">
+    
+<div class="new-game-item collapsed" data-game-name="Backpack Brawl" data-category="Chiến thuật, Strategy, Nhiều người chơi, Multiplayer, Xếp hình, Puzzle">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Backpack Brawl (Release Date: 5-7-2026)</div>
@@ -8565,7 +8145,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/rW5o1KtRO9I" title="Backpack Brawl Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Three Kingdoms Grand Strategy" data-category="Chiến thuật, Strategy, Đánh theo lượt, Turn-based, Tam quốc, Three Kingdoms">
+    
+<div class="new-game-item collapsed" data-game-name="Three Kingdoms Grand Strategy" data-category="Chiến thuật, Strategy, Đánh theo lượt, Turn-based, Tam quốc, Three Kingdoms">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Three Kingdoms Grand Strategy (Release date: 4-7-2026)</div>
@@ -8598,7 +8179,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/cLDzutoE_mg" title="Three Kingdoms Grand Strategy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Arcana Twilight" data-category="Mô phỏng, Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Arcana Twilight" data-category="Mô phỏng, Simulation">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Arcana Twilight (Release date: 3-7-2026)</div>
@@ -8632,7 +8214,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/auXOGhkSP1Y" title="Arcana Twilight Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Backpack Legend" data-category="Nhập vai, RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Backpack Legend" data-category="Nhập vai, RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Backpack Legend (Release date: 2-7-2026)</div>
@@ -8666,7 +8249,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/KfvpKhOE6-U" title="Backpack Legend Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Skull Hero: XP Farm" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Skull Hero: XP Farm" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Skull Hero: XP Farm (Release date: 1-7-2026)</div>
@@ -8702,7 +8286,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/x6bO8rmScMg" title="Skull Hero: XP Farm Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Box Head (Premium)" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Box Head (Premium)" data-category="Nhập vai, RPG, Chặt chém, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Box Head (Premium) (Release date: 30-6-2026)</div>
@@ -8739,7 +8324,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/0CMx1Rx3lgs" title="Box Head Premium Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Shadow Knight" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Chặt chém, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Shadow Knight" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Chặt chém, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Shadow Knight (Release date: 29-6-2026)</div>
@@ -8774,7 +8360,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/hyEF1kr8Olg" title="Shadow Knight Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Ghost Hunter Idle" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Nhàn rỗi, Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Ghost Hunter Idle" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer, Nhàn rỗi, Idle RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Ghost Hunter Idle (Release date: 28-6-2026)</div>
@@ -8813,7 +8400,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/mYAHEo9GpDY" title="Ghost Hunter Idle Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="DevilBook" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="DevilBook" data-category="Nhập vai, RPG, Nhiều người chơi, Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">DevilBook (Release date: 25-6-2026)</div>
@@ -8849,7 +8437,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/PSG2Plv_-v4" title="DevilBook Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="God Rivals" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="God Rivals" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">God Rivals (Release date: 24-6-2026)</div>
@@ -8884,7 +8473,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/IGSoaRRFqAA" title="God Rivals Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Revenants Soul" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Revenants Soul" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Revenants Soul (Release date: 18-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -8916,7 +8506,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/KwAEdVC0pdU" title="Revenants Soul Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Dungeon Slasher" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
+    
+<div class="new-game-item collapsed" data-game-name="Dungeon Slasher" data-category="Nhập vai, Chặt chém, RPG, Hack & Slash">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dungeon Slasher (Release date: 8-6-2026)</div>
@@ -8946,7 +8537,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/L0_PVSLgPVQ" title="Dungeon Slasher Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Football X Online" data-category="Bóng đá">
+    
+<div class="new-game-item collapsed" data-game-name="Football X Online" data-category="Bóng đá">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Football X Online (Release date: 7-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -8986,7 +8578,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/km2XgD4hvrI" title="Football X Online Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Swamp Attack 2" data-category="Nhập vai,RPG,Shooter,FPS">
+    
+<div class="new-game-item collapsed" data-game-name="Swamp Attack 2" data-category="Nhập vai,RPG,Shooter,FPS">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Swamp Attack 2 (Release date: 6-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9026,7 +8619,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/-Ppgs0-yHlE" title="Swamp Attack 2 Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Shades Shadow Fight" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Shades Shadow Fight" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Shades Shadow Fight (Release date: 5-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9057,7 +8651,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/IyOZqlVj0r8" title="Shades Shadow Fight Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Riftbuster" data-category="Bắn súng,Nhiều người chơi,Nhập vai,FPS,Multiplayer,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Riftbuster" data-category="Bắn súng,Nhiều người chơi,Nhập vai,FPS,Multiplayer,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Riftbuster (Release date: 2-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9089,7 +8684,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/5AwKFljEnB8" title="Riftbuster Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Evil Tower" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Evil Tower" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Evil Tower (Release date: 1-6-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9121,7 +8717,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/2lsGnPBNHHk" title="Evil Tower Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Legend Of Yeomra" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Legend Of Yeomra" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Legend Of Yeomra (Release date: 30-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9153,7 +8750,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/8BaijCmRnJI" title="Huyen Thoai Diem La Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Return to Childhood" data-category="Mô phỏng,Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Return to Childhood" data-category="Mô phỏng,Simulation">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Return to Childhood (Release date: 28-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9184,7 +8782,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/3fjhdV53lvA" title="Return To Childhood Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Stickman Vs Monster" data-category="Nhàn rỗi,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Stickman Vs Monster" data-category="Nhàn rỗi,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Stickman Vs Monster (Release date: 27-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9216,7 +8815,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/S1disgqeOqs" title="Stickman Vs Monster Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Pixel Guardian" data-category="Nhàn rỗi,Nhiều người chơi,Chiến thuật,Idle RPG,Multiplayer,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Pixel Guardian" data-category="Nhàn rỗi,Nhiều người chơi,Chiến thuật,Idle RPG,Multiplayer,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Pixel Guardians (Release date: 25-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9248,7 +8848,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/MfCy-1hRsF8" title="Pixel Guardians Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Rent Please" data-category="Mô phỏng,Nhàn rỗi,Simulation,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Rent Please" data-category="Mô phỏng,Nhàn rỗi,Simulation,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Rent Please (Release date: 24-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9281,7 +8882,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/_oa-Xu3qH-A" title="Rent Please Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Draft Showdown" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Draft Showdown" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Draft Showdown (Release date: 23-5-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">Details</span>
@@ -9315,7 +8917,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/Nps4sp5LnSY" title="Draft Showdown Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-       <div id="darkclan-eng" class="new-game-item collapsed" data-game-name="Dark Clan" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer" style="display: none;">
+       
+<div id="darkclan-eng" class="new-game-item collapsed" data-game-name="Dark Clan" data-category="Nhàn rỗi,Nhiều người chơi,Idle RPG,Multiplayer" style="display: none;">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dark Clan (Release date: 21-5-2026)</div>
@@ -9347,7 +8950,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/yC2eyzBCRdA" title="Dark Clan Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Immortal Rising 2" data-category="RPG,Idle RPG,Multiplayer,Nhàn rỗi,Nhập vai,Nhiều người chơi">
+    
+<div class="new-game-item collapsed" data-game-name="Immortal Rising 2" data-category="RPG,Idle RPG,Multiplayer,Nhàn rỗi,Nhập vai,Nhiều người chơi">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Immortal Rising 2 (Release date: 16-5-2026)</div>
@@ -9373,7 +8977,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/S9NEZ9BA9jM" title="Immortal Rising 2 Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Avalar (Premium)" data-category="RPG,Hack & Slash,Nhập vai,Chặt chém">
+    
+<div class="new-game-item collapsed" data-game-name="Avalar (Premium)" data-category="RPG,Hack & Slash,Nhập vai,Chặt chém">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Avalar (Premium) (Release : 14-5-2026)</div>
@@ -9403,7 +9008,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/JIL0Top6GqE" title="Avalar Premium Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Dead Target" data-category="RPG,FPS,Nhập vai,Bắn súng">
+    
+<div class="new-game-item collapsed" data-game-name="Dead Target" data-category="RPG,FPS,Nhập vai,Bắn súng">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">Dead Target (Release date: 11-5-2026)</div>
@@ -9433,7 +9039,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/qavbdetuCQg" title="Dead Target Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="GrimGuard Tactics" data-category="Strategy,RPG,Turn-based,Multiplayer,Chiến thuật,Nhập vai,Đánh theo lượt,Nhiều người chơi">
+    
+<div class="new-game-item collapsed" data-game-name="GrimGuard Tactics" data-category="Strategy,RPG,Turn-based,Multiplayer,Chiến thuật,Nhập vai,Đánh theo lượt,Nhiều người chơi">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">GrimGuard Tactics (Release date: 9-5-2026)</div>
@@ -9465,7 +9072,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/FSdSsfO1I9I" title="GrimGuard Tactics Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="We Are Warriors" data-category="Strategy,Tower Defense, Nhiều người chơi, Chiến thuật,Thủ thành, Multiplayer">
+        
+<div class="new-game-item collapsed" data-game-name="We Are Warriors" data-category="Strategy,Tower Defense, Nhiều người chơi, Chiến thuật,Thủ thành, Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
       <div class="game-title-date neon-yellow">We Are Warriors (Release date: 4-5-2026)</div>
@@ -9497,7 +9105,8 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/dul-X__vfKY" title="We Are Warriors Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" 
+    
+<div class="new-game-item collapsed" 
 data-game-name="Polygon Fantasy" 
 data-category="RPG,Nhập vai">
 
@@ -9545,7 +9154,8 @@ data-category="RPG,Nhập vai">
 
   </div>
 </div>
-    <div class="new-game-item collapsed" 
+    
+<div class="new-game-item collapsed" 
 data-game-name="Keep The Crown" 
 data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 
@@ -9595,7 +9205,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 
   </div>
 </div>
-            <div class="new-game-item collapsed" data-game-name="Mob Control" data-category="Multiplayer,Tower Defense,Strategy,Nhiều người chơi,Thủ thành,Chiến thuật">
+            
+<div class="new-game-item collapsed" data-game-name="Mob Control" data-category="Multiplayer,Tower Defense,Strategy,Nhiều người chơi,Thủ thành,Chiến thuật">
   
   <div class="game-header">
 
@@ -9647,7 +9258,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Castle Clasher" data-category="Thủ thành,Nhiều người chơi,Tower Defense, Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Castle Clasher" data-category="Thủ thành,Nhiều người chơi,Tower Defense, Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Castle Clasher (Release date: 21-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -9698,7 +9310,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/ICT7MleDkOE" title="Castle Clasher Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Arrow Quest" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Arrow Quest" data-category="Nhàn rỗi,Thủ thành,Idle RPG,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Arrow Quest (Release date: 20-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -9744,7 +9357,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/vf5tCZHObG0" title="Arrow Quest Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Legend Of Slime" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,Idle RPG,RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Legend Of Slime" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,Idle RPG,RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Primitive Brother (Release date: 18-4-2026) </div>
@@ -9789,7 +9403,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/oXgtFQk266g" title="Legend of Slime Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Legend Of Slime" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,Idle RPG,RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Legend Of Slime" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,Idle RPG,RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Legend of Slime (Release date: 17-4-2026) </div>
@@ -9833,7 +9448,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
     </video>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Cat & Soup" data-category="Nhàn rỗi,Idle RPG,Mô phỏng,Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Cat & Soup" data-category="Nhàn rỗi,Idle RPG,Mô phỏng,Simulation">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Cat & Soup (Release date: 16-4-2026) </div>
@@ -9881,7 +9497,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/d-xYb1tvwxU" title="Cats & Soup Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Immortal Rising" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,RPG,Idle RPG,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Immortal Rising" data-category="Nhàn rỗi,Nhập vai,Nhiều người chơi,RPG,Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Immortal Rising (Release date: 15-4-2026) </div>
@@ -9924,7 +9541,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/LB46BFWK3rk" title="Immortal Rising Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Punko Tower Defense" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+        
+<div class="new-game-item collapsed" data-game-name="Punko Tower Defense" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Punko Tower Defense (Release date: 12-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -9963,7 +9581,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/6gXIwEgea5g" title="Punko Tower Defense Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Awaken Heroes" data-category="RPG ,Multiplayer ,Idle">
+    
+<div class="new-game-item collapsed" data-game-name="Awaken Heroes" data-category="RPG ,Multiplayer ,Idle">
   <div class="game-header">
     <!-- TÊN + HOT -->
     <div class="game-title-wrapper">
@@ -10009,7 +9628,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/8Esi2Yxgrng" title="Rising Hero Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-    <div class="new-game-item collapsed" data-game-name="Ghost Invasion" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Ghost Invasion" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Ghost Invasion (Release date: 10-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10050,7 +9670,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/9NmzGSWOmec" title="Ghost Invasion Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-        <div class="new-game-item collapsed" data-game-name="Era Of Magic Wars" data-category="Đánh theo lượt,Chiến thuật,Turn-based,Strategy">
+        
+<div class="new-game-item collapsed" data-game-name="Era Of Magic Wars" data-category="Đánh theo lượt,Chiến thuật,Turn-based,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Era Of Magic Wars (Release date: 4-4-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10083,7 +9704,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/kglb_E4Gsy4" title="Era Of Magic Wars Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-          <div class="new-game-item collapsed" data-game-name="Cup Heroes" data-category="Nhập vai,RPG">
+          
+<div class="new-game-item collapsed" data-game-name="Cup Heroes" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Cup Heroes (Release date: 23-2-2026)</div>
@@ -10133,7 +9755,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/90ZJt--wp8c" title="Cup Heroes Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-     <div class="new-game-item collapsed" data-game-name="Tap Dragon: Little Knight Luna" data-category="Idle RPG,Multiplayer,Nhập vai">
+     
+<div class="new-game-item collapsed" data-game-name="Tap Dragon: Little Knight Luna" data-category="Idle RPG,Multiplayer,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Tap Dragon: Little Knight Luna (Release date: 10-3-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -10186,7 +9809,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/41tXKV-iYbs" title="Tap Dragon: Little Knight Luna Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-     <div class="new-game-item collapsed" data-game-name="Samkok Heroes TD" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+     
+<div class="new-game-item collapsed" data-game-name="Samkok Heroes TD" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Samkok Heroes TD (Release date: 9-3-2026)</div>
@@ -10233,7 +9857,8 @@ data-category="Tower Defense,Strategy,Thủ thành,Chiến thuật">
     </video>
   </div>
 </div>
-     <div class="new-game-item collapsed" data-game-name="Subway Surfers City" data-category="Endless Runner">
+     
+<div class="new-game-item collapsed" data-game-name="Subway Surfers City" data-category="Endless Runner">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Subway Surfers City (Release date: 7-3-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10272,7 +9897,8 @@ verything and build the strongest team!<br>
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/tzXoTnqC-GQ" title="Subway Surfers City Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-     <div class="new-game-item collapsed" data-game-name="Spin Spin Defense" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
+     
+<div class="new-game-item collapsed" data-game-name="Spin Spin Defense" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Spin Spin Defense (Release date: 26-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10309,7 +9935,8 @@ verything and build the strongest team!<br>
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/Wzbi2Uf7avI" title="Spin Spin Defense Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-     <div class="new-game-item collapsed" data-game-name="Grim Defender" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
+     
+<div class="new-game-item collapsed" data-game-name="Grim Defender" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Grim Defender (Release date: 24-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10343,7 +9970,8 @@ verything and build the strongest team!<br>
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/9e3N4VbkYMg" title="Grim Defender Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-     <div class="new-game-item collapsed" data-game-name="Star Blaster" data-category="Roguelike,RPG">
+     
+<div class="new-game-item collapsed" data-game-name="Star Blaster" data-category="Roguelike,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Star Blaster (Release date: 19-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10380,7 +10008,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-      <div class="new-game-item collapsed" data-game-name="Hello My Cozy Inn" data-category="Simulation">
+      
+<div class="new-game-item collapsed" data-game-name="Hello My Cozy Inn" data-category="Simulation">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Hello My Cozy Inn (Release date: 16-2-2026)</div>
@@ -10419,7 +10048,8 @@ verything and build the strongest team!<br>
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/xODnSHRSMiU" title="My Cozy Inn Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-      <div class="new-game-item collapsed" data-game-name="Black Deck" data-category="Card,Strategy">
+      
+<div class="new-game-item collapsed" data-game-name="Black Deck" data-category="Card,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow"> Black Deck (Release date: 15-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10468,7 +10098,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-      <div class="new-game-item collapsed" data-game-name="Titan Slayer" data-category="Idle RPG,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="Titan Slayer" data-category="Idle RPG,Multiplayer">
   <div class="game-header">
     <div class="game-title-date neon-yellow"> Titan Slayer (Release date: 12-2-2026)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10508,8 +10139,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-
-      <div class="new-game-item collapsed" data-game-name="Arcana Tactics" data-category="Strategy,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="Arcana Tactics" data-category="Strategy,Multiplayer">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Arcana Tactics (Release date: 7-2-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10547,7 +10178,8 @@ verything and build the strongest team!<br>
       </div>
 
       
-      <div class="new-game-item collapsed" data-game-name="Tower War" data-category="Multiplayer,Strategy,Tower Defense">
+      
+<div class="new-game-item collapsed" data-game-name="Tower War" data-category="Multiplayer,Strategy,Tower Defense">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Tower War (Release date: 26-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10580,7 +10212,8 @@ verything and build the strongest team!<br>
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="DDDigger" data-category="Simulation">
+      
+<div class="new-game-item collapsed" data-game-name="DDDigger" data-category="Simulation">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> DDDigger (Release date: 23-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10613,7 +10246,8 @@ verything and build the strongest team!<br>
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="Merge Girl Idle" data-category="Idle RPG,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="Merge Girl Idle" data-category="Idle RPG,Multiplayer">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Merge Girl Idle (Release date: 19-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10646,7 +10280,8 @@ verything and build the strongest team!<br>
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="ExoMiner" data-category="Simulation,Multiplayer">
+      
+<div class="new-game-item collapsed" data-game-name="ExoMiner" data-category="Simulation,Multiplayer">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> ExoMiner (Release date: 16-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10673,7 +10308,8 @@ verything and build the strongest team!<br>
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="Fortress Merge" data-category="Strategy,Tower Defense">
+      
+<div class="new-game-item collapsed" data-game-name="Fortress Merge" data-category="Strategy,Tower Defense">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Fortress Merge (Release date: 5-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10708,7 +10344,8 @@ verything and build the strongest team!<br>
         </div>
       </div>
 
-      <div class="new-game-item collapsed" data-game-name="Color Clash Arena" data-category="Strategy">
+      
+<div class="new-game-item collapsed" data-game-name="Color Clash Arena" data-category="Strategy">
         <div class="game-header">
           <div class="game-title-date neon-yellow"> Color Clash Arena (Release date: 2-1-2026)</div>
           <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10737,7 +10374,8 @@ verything and build the strongest team!<br>
 16. Hex Warrior
         </div>
       </div>
-    <div class="new-game-item collapsed" data-game-name="Undead Slayer" data-category="Sinh tồn,Nhập vai,Survival,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Undead Slayer" data-category="Sinh tồn,Nhập vai,Survival,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Undead Slayer (Release date: 21-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10791,7 +10429,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-    <div class="new-game-item collapsed" data-game-name="Hex Warrior" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
+    
+<div class="new-game-item collapsed" data-game-name="Hex Warrior" data-category="Chiến thuật,Nhiều người chơi,Strategy,Multiplayer">
   <div class="game-header">
 <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Hex Warrior (Release date: 20-12-2025)</div>
@@ -10846,7 +10485,8 @@ verything and build the strongest team!<br>
 </div>
     
 
-    <div class="new-game-item collapsed" data-game-name="Epic King Heroes" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Epic King Heroes" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Epic King Heroes (Release date: 17-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10889,8 +10529,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="What Duck" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="What Duck" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">What Duck (Release date: 14-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10948,8 +10588,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Tower King" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Tower King" data-category="Chiến thuật,Thủ thành,Nhập vai,Strategy,Tower Defense,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Tower King (Release date: 4-12-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -10996,8 +10636,6 @@ verything and build the strongest team!<br>
 <iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/FefUHVTTLOw" title="Tower King Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div>
-
-
 <div class="new-game-item collapsed" data-game-name="Archmagic Survivors TD" data-category="Chiến thuật,Nhập vai,Strategy,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Archmagic Survivors TD (Release date: 1-12-2025)</div>
@@ -11034,8 +10672,8 @@ verything and build the strongest team!<br>
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Summoner's Greed" data-category="Strategy,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Summoner's Greed" data-category="Strategy,Tower Defense">
 
 <div class="game-header">
 <div class="game-title-date neon-yellow">Summoner's Greed (Release date: 23-11-2025)</div>
@@ -11085,8 +10723,8 @@ Choose from dozens of monsters and heroes with unique elements like fire, ice, e
 </div>
 </div>
 
-
-    <div class="new-game-item collapsed"
+    
+<div class="new-game-item collapsed"
 data-game-name="Beam of Magic"
 data-category="Nhập vai,Nhiều người chơi,RPG,Multiplayer">
 
@@ -11140,8 +10778,8 @@ Play with other players or your friends to take the gameplay experience to anoth
 </div>
 </div>
 
-
-    <div class="new-game-item collapsed"
+    
+<div class="new-game-item collapsed"
 data-game-name="Epic Trio"
 data-category="Nhập vai,RPG">
 
@@ -11194,8 +10832,8 @@ Play anytime anywhere without annoying ads.<br><br>
 </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Forest Island" data-category="Simulation,Idle RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Forest Island" data-category="Simulation,Idle RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Forest Island (Release date: 8-11-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11254,8 +10892,8 @@ Your island continues growing even when you're offline.<br><br>
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="King Of Defense" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="King Of Defense" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">King Of Defense (Release date: 26-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11301,9 +10939,8 @@ Like other tower defense games, strategy is the key. Each stage can be completed
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="King Of Defense 2" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="King Of Defense 2" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">King Of Defense 2 (Release date: 23-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11355,9 +10992,8 @@ Become a hero and defend your kingdom using the ultimate strategy.<br><br>
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="King Of Defense 3&5" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="King Of Defense 3&5" data-category="Strategy,Tower Defense,Nhập vai">
   <div class="game-header">
     <div class="game-title-date neon-yellow">King Of Defense 3&5 (Release date: 20-10-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11405,8 +11041,8 @@ The game combines classic tower defense mechanics with simple strategy gameplay.
   </div>
 </div>
 
-
-    <div class="new-game-item collapsed" data-game-name="Empire Defender" data-category="Strategy,Tower Defense,Nhập vai">
+    
+<div class="new-game-item collapsed" data-game-name="Empire Defender" data-category="Strategy,Tower Defense,Nhập vai">
 
   <div class="game-header">
     <div class="game-title-date neon-yellow">Empire Defender (Release date: 11-10-2025)</div>
@@ -11440,17 +11076,14 @@ Your mission is to build the best strategy to protect your throne and destroy in
 • Resources (Android + iOS)<br>
 • In-app purchases (Android)<br><br>
 
-
-
 <div class="video-title neon-green">Gameplay Video</div>
 <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/POise-1IG9c" title="Empire Defender Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Tower Conquest" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
+    
+<div class="new-game-item collapsed" data-game-name="Tower Conquest" data-category="Chiến thuật,Thủ thành,Strategy,Tower Defense">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Tower Conquest (Release date: 20-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11492,9 +11125,8 @@ The game also features many powerful defensive towers, each with its own abiliti
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Shadow Adventure" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Shadow Adventure" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Shadow Adventure (Release date: 15-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11536,9 +11168,8 @@ Shadow Adventure: RPG Journey invites you to explore a kingdom of ancient power,
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Squad Alpha" data-category="Nhập vai,RPG">
+    
+<div class="new-game-item collapsed" data-game-name="Squad Alpha" data-category="Nhập vai,RPG">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Squad Alpha (Release date: 14-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11576,9 +11207,8 @@ The game features over 200 levels, challenging bosses, and more than 30 upgradea
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Lucky Guy" data-category="Nhập vai,Thủ thành,Chiến thuật,RPG,Tower Defense,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Lucky Guy" data-category="Nhập vai,Thủ thành,Chiến thuật,RPG,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-wrapper">
   <div class="game-title-date neon-yellow">Lucky Guy (Release date: 13-9-2025) </div>
@@ -11625,9 +11255,8 @@ The game features multiple heroes, a deep upgrade system, and offline gameplay s
   </div>
 </div>
 
-
-
-    <div class="new-game-item collapsed" data-game-name="Alien Creeps TD" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
+    
+<div class="new-game-item collapsed" data-game-name="Alien Creeps TD" data-category="Thủ thành,Chiến thuật,Tower Defense,Strategy">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Alien Creeps TD (Release date: 7-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View Details</span>
@@ -11665,10 +11294,8 @@ The game features over 50 levels, multiple game modes, and powerful defensive to
   </div>
 </div>
 
-
-
-
-    <div class="new-game-item collapsed" data-game-name="Idle Magic Academy" data-category="Simulation">
+    
+<div class="new-game-item collapsed" data-game-name="Idle Magic Academy" data-category="Simulation">
   <div class="game-header">
     <div class="game-title-date neon-yellow">Idle Magic Academy (Release date: 4-9-2025)</div>
     <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
@@ -11711,26 +11338,25 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
   </div>
 </div>
 
+   
+  
 
+  
+</div>
+</div>
 
-
-
-
-
-
-
-   </div>
-  </div>
-
-
-
-
-
-  <footer>
+<!-- ======================================================================
+     PHẦN 5: FOOTER
+     ====================================================================== -->
+<footer>
     © Miễn Nhiễm - Hanoi 2026
   </footer>
 
-  <script>
+<!-- ======================================================================
+     PHẦN 6: JAVASCRIPT
+     Canvas nền, mở/đóng game, tab, bộ lọc, tìm kiếm, chuyển ngôn ngữ, xử lý ảnh/video.
+     ====================================================================== -->
+<script>
     const canvas = document.getElementById('neon-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
@@ -11868,31 +11494,26 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 
     function performFilterAndSearch() {
       const isEng = document.querySelector('.lang-btn.active').getAttribute('onclick').includes('eng');
-      const query = searchInput.value.toLowerCase().trim();
-      const currentTab = isEng ? document.getElementById('new-hacks-eng') : document.getElementById('new-hacks-vn');
-      const items = currentTab.querySelectorAll('.new-game-item');
+      const norm = s => (s || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\u0111/g, 'd').toLowerCase().trim();
+      const query = norm(searchInput.value);
+      const tab = document.getElementById(isEng ? 'new-hacks-eng' : 'new-hacks-vn');
       let found = false;
 
-      items.forEach(item => {
-        const name = item.getAttribute('data-game-name')?.toLowerCase() || '';
-        const cats = item.getAttribute('data-category') || '';
-        const catArray = cats.split(',').map(c => c.trim());
-        const nameMatch = query === '' || name.includes(query);
-        const catMatch = currentCategory === 'all' || catArray.some(c => c === currentCategory);
-
-        if (nameMatch && catMatch) {
-          item.style.display = 'block';
-          found = true;
-        } else {
-          item.style.display = 'none';
-        }
+      tab.querySelectorAll('.new-game-item').forEach(item => {
+        const name = norm(item.getAttribute('data-game-name'));
+        const cats = (item.getAttribute('data-category') || '').split(',').map(c => c.trim());
+        const ok = (query === '' || name.includes(query)) &&
+                   (currentCategory === 'all' || cats.includes(currentCategory));
+        item.style.display = ok ? 'block' : 'none';
+        if (ok) found = true;
       });
 
       noResultsVN.style.display = 'none';
       noResultsENG.style.display = 'none';
-
       if ((query !== '' || currentCategory !== 'all') && !found) {
-        isEng ? noResultsENG.style.display = 'block' : noResultsVN.style.display = 'block';
+        (isEng ? noResultsENG : noResultsVN).style.display = 'block';
       }
     }
 
@@ -11933,145 +11554,9 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     }
 
     switchGlobalLang('vn');
-  </script>
-</body>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script>
-  // Tự động mã hóa khoảng trắng trong thẻ img và video src
-  document.querySelectorAll('img, video').forEach(element => {
-    let src = element.getAttribute('src');
-    if (src && src.includes(' ')) {
-      element.setAttribute('src', encodeURI(src));
-    }
-  });
+  
 </script>
-
-  <script>
+<script>
   // Tự động mã hóa khoảng trắng trong đường dẫn của tất cả thẻ img, video và source
   document.querySelectorAll('img, video, source').forEach(element => {
     let src = element.getAttribute('src');
@@ -12081,12 +11566,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     }
   });
 </script>
-  
-
-<!-- ... Toàn bộ danh sách các game của bạn nằm ở trên ... -->
-
-    <!-- DÁN ĐOẠN SCRIPT VÀO NGAY DƯỚI ĐÂY -->
-    <script>
+<script>
     document.addEventListener("DOMContentLoaded", function() {
       const youtubeMapping = {
         "DeliciousMonsters (15-11-2026).mp4": { id: "pdWmmGQVAgQ", type: "vertical" },
@@ -12117,16 +11597,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         }
       });
     });
-    </script>
-
-  </body>
-</html>
-
-
-
+    
+</script>
 
 </body>
-</html>
-
-
 </html>
