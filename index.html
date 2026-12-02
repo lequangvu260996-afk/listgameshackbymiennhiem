@@ -9,6 +9,7 @@
   PHẦN 4: DANH SÁCH GAME TIẾNG ANH
   PHẦN 5: FOOTER
   PHẦN 6: JAVASCRIPT
+  PHẦN 7: LINH VẬT (mascot trôi nổi)
 ================================================================================
 -->
 
@@ -646,6 +647,78 @@
     opacity: 1;
     transform: scale(1.02);
   }
+}
+
+
+/* =====================================================================
+   LINH VẬT (MASCOT) — vật lý: kéo/thả, nảy rìa, nhấn đúp đổi ngôn ngữ, tự ngủ
+   ===================================================================== */
+#mascot{
+  position:fixed; left:0; top:0; width:92px; height:92px;
+  z-index:9999; cursor:grab; -webkit-tap-highlight-color:transparent;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+  will-change:transform;
+  filter:drop-shadow(0 0 14px rgba(150,120,255,.65));
+  transition:filter .25s;
+}
+#mascot:hover{ filter:drop-shadow(0 0 22px rgba(190,160,255,.95)); }
+#mascot.grabbing{ cursor:grabbing; }
+#mascot:focus-visible{ outline:2px solid #b9a4ff; outline-offset:6px; border-radius:50%; }
+#mascot svg{ width:100%; height:100%; display:block; overflow:visible; animation:mascotBob 3.8s ease-in-out infinite; }
+#mascot.sleeping svg{ animation-duration:6.5s; }
+#mascot.poke svg{ animation:mascotPoke .5s cubic-bezier(.28,.84,.42,1); }
+#mascot .mascot-pupil{ transition:transform .08s linear; }
+#mascot .mascot-eyes-closed{ opacity:0; transition:opacity .25s; }
+#mascot.sleeping .mascot-eyes-open{ opacity:0; }
+#mascot.sleeping .mascot-eyes-closed{ opacity:1; }
+
+#mascotBubble{
+  position:absolute; right:72%; bottom:78%;
+  max-width:220px; padding:8px 12px; border-radius:14px;
+  background:rgba(30,20,60,.94); color:#e9e2ff;
+  font-size:13px; line-height:1.4; white-space:normal; text-align:left;
+  border:1px solid rgba(160,130,255,.6);
+  box-shadow:0 6px 20px rgba(0,0,0,.45);
+  opacity:0; transform:scale(.7) translateY(6px); transform-origin:bottom right;
+  pointer-events:none; transition:opacity .2s, transform .2s;
+}
+#mascotBubble.show{ opacity:1; transform:scale(1) translateY(0); }
+#mascotBubble::after{
+  content:""; position:absolute; right:14px; bottom:-7px;
+  width:12px; height:12px; background:rgba(30,20,60,.94);
+  border-right:1px solid rgba(160,130,255,.6); border-bottom:1px solid rgba(160,130,255,.6);
+  transform:rotate(45deg);
+}
+#mascotBubble.from-right{ right:auto; left:72%; transform-origin:bottom left; }
+#mascotBubble.from-right::after{ right:auto; left:14px; }
+
+#mascotZzz{
+  position:absolute; right:2px; top:-16px; font-size:14px; font-weight:700;
+  color:#c9b6ff; opacity:0; pointer-events:none;
+  text-shadow:0 0 8px #7a5cff; transition:opacity .3s;
+}
+#mascot.sleeping #mascotZzz{ opacity:1; animation:zzzFloat 2.4s ease-in-out infinite; }
+
+@keyframes mascotBob{
+  0%,100%{ transform:translateY(0) rotate(-1.5deg); }
+  50%{ transform:translateY(-5px) rotate(1.5deg); }
+}
+@keyframes mascotPoke{
+  0%{ transform:scale(1); }
+  35%{ transform:scale(1.14,.86); }
+  65%{ transform:scale(.94,1.06); }
+  100%{ transform:scale(1); }
+}
+@keyframes zzzFloat{
+  0%,100%{ transform:translate(0,0) rotate(-4deg); opacity:.45; }
+  50%{ transform:translate(5px,-9px) rotate(4deg); opacity:1; }
+}
+@media (max-width:600px){
+  #mascot{ width:72px; height:72px; }
+  #mascotBubble{ font-size:12px; max-width:160px; }
+}
+@media (prefers-reduced-motion: reduce){
+  #mascot svg, #mascot.poke svg, #mascot.sleeping #mascotZzz{ animation:none; }
 }
 </style>
 </head>
@@ -5788,9 +5861,7 @@ Ngoài ra còn có nhiều loại tháp phòng thủ mạnh mẽ với khả nă
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="TowerConquest (20-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/EytXzzrS4NY" title="Tower Conquest Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -5831,9 +5902,7 @@ Shadow Adventure: RPG Journey mời bạn khám phá vương quốc của sức 
 • Tài nguyên (Android + iOS)<br>
 • Gói nạp (Android)<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="ShadowAdventure (15-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/SJcVyXGNpbM" title="Shadow Adventure Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -5870,9 +5939,7 @@ Game có hơn 200 màn chơi, nhiều trùm thử thách và hơn 30 loại vũ 
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="SquadAlpha (14-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/H_NH3Bx_R4w" title="Squad Alpha Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -5918,9 +5985,7 @@ Game có nhiều anh hùng với kỹ năng riêng, hệ thống nâng cấp pho
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="LuckyGuy (13-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/H1z9K-fylfU" title="Lucky Guy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -5957,9 +6022,7 @@ Game có hơn 50 cấp độ, nhiều chế độ chơi thử thách và hệ th
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="AlienCreepsTD (7-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/zqxJ1Kv8aj8" title="Alien Creeps TD Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -6001,9 +6064,7 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
 • Tài nguyên (Android + iOS)<br>
 • Gói nạp (iOS)<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="IdleMagicAcademy (4-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/7vtp8rSi4Ws" title="Idle Magic Academy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11117,9 +11178,7 @@ The game also features many powerful defensive towers, each with its own abiliti
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="TowerConquest (20-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/EytXzzrS4NY" title="Tower Conquest Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11160,9 +11219,7 @@ Shadow Adventure: RPG Journey invites you to explore a kingdom of ancient power,
 • Resources (Android + iOS)<br>
 • In-app purchases (Android)<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="ShadowAdventure (15-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/SJcVyXGNpbM" title="Shadow Adventure Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11199,9 +11256,7 @@ The game features over 200 levels, challenging bosses, and more than 30 upgradea
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="SquadAlpha (14-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/H_NH3Bx_R4w" title="Squad Alpha Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11247,9 +11302,7 @@ The game features multiple heroes, a deep upgrade system, and offline gameplay s
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="LuckyGuy (13-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/H1z9K-fylfU" title="Lucky Guy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11286,9 +11339,7 @@ The game features over 50 levels, multiple game modes, and powerful defensive to
 - Android<br>
 - iOS<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="AlienCreepsTD (7-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/zqxJ1Kv8aj8" title="Alien Creeps TD Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11330,9 +11381,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 • Resources (Android + iOS)<br>
 • In-app purchases (iOS)<br><br>
 
-<video class="script-video" controls autoplay muted loop>
-<source src="IdleMagicAcademy (4-9-2025).mp4" type="video/mp4">
-</video>
+<iframe loading="lazy" class="script-video video-vertical" src="https://www.youtube.com/embed/7vtp8rSi4Ws" title="Idle Magic Academy Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
     </div>
   </div>
@@ -11348,6 +11397,49 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 <!-- ======================================================================
      PHẦN 5: FOOTER
      ====================================================================== -->
+
+
+<!-- ======================================================================
+     PHẦN 7: LINH VẬT (mascot)
+     - Kéo/thả để quăng, đụng rìa màn hình sẽ nảy lại
+     - Nhấn đúp để đổi ngôn ngữ VN/ENG
+     - Để yên một lúc sẽ nhắm mắt ngủ
+     ====================================================================== -->
+<div id="mascot" role="button" tabindex="0" aria-label="Linh vật vui vẻ">
+  <div id="mascotBubble" aria-live="polite"></div>
+  <div id="mascotZzz" aria-hidden="true">z z z</div>
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="mascotBodyGrad" cx="35%" cy="28%" r="80%">
+        <stop offset="0%" stop-color="#d6c8ff"/>
+        <stop offset="55%" stop-color="#8f72f2"/>
+        <stop offset="100%" stop-color="#5a3fc0"/>
+      </radialGradient>
+      <linearGradient id="mascotStarGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff7b0"/>
+        <stop offset="100%" stop-color="#ffc93c"/>
+      </linearGradient>
+    </defs>
+    <path d="M60 32 C58 20 62 13 60 7" fill="none" stroke="#cdbcff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 4 l2.4 5.1 5.6.6-4.2 3.8 1.2 5.5-5-3-5 3 1.2-5.5-4.2-3.8 5.6-.6z" fill="url(#mascotStarGrad)" stroke="#e8b400" stroke-width=".7"/>
+    <path d="M60 26 C86 26 104 46 104 70 C104 94 86 108 60 108 C34 108 16 94 16 70 C16 46 34 26 60 26 Z" fill="url(#mascotBodyGrad)" stroke="#3d2a8a" stroke-width="2"/>
+    <ellipse cx="48" cy="50" rx="17" ry="10" fill="#ffffff" opacity=".18"/>
+    <g class="mascot-eyes-open">
+      <ellipse cx="46" cy="67" rx="11.5" ry="13.5" fill="#fff"/>
+      <ellipse cx="74" cy="67" rx="11.5" ry="13.5" fill="#fff"/>
+      <g class="mascot-pupil"><circle cx="46" cy="69" r="5.6" fill="#241a4d"/><circle cx="44" cy="67" r="1.9" fill="#fff"/></g>
+      <g class="mascot-pupil"><circle cx="74" cy="69" r="5.6" fill="#241a4d"/><circle cx="72" cy="67" r="1.9" fill="#fff"/></g>
+    </g>
+    <g class="mascot-eyes-closed" fill="none" stroke="#3a236e" stroke-width="2.6" stroke-linecap="round">
+      <path d="M35 67 Q46 75 57 67"/>
+      <path d="M63 67 Q74 75 85 67"/>
+    </g>
+    <ellipse cx="33" cy="84" rx="7" ry="4" fill="#ff8fb1" opacity=".65"/>
+    <ellipse cx="87" cy="84" rx="7" ry="4" fill="#ff8fb1" opacity=".65"/>
+    <path d="M54 85 Q60 91 66 85" fill="none" stroke="#3a236e" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
 <footer>
     © Miễn Nhiễm - Hanoi 2026
   </footer>
@@ -11598,6 +11690,229 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
       });
     });
     
+</script>
+
+
+<script>
+/* =====================================================================
+   LINH VẬT — vật lý, kéo/thả, nảy rìa, nhấn đúp đổi ngôn ngữ, tự ngủ
+   ===================================================================== */
+(function(){
+  var m=document.getElementById('mascot');
+  if(!m) return;
+  var bubble=document.getElementById('mascotBubble');
+  var pupils=m.querySelectorAll('.mascot-pupil');
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var MSGS={
+    vn:[
+      'Hí lu~ Bấm mình thử đi!',
+      'Chúc bạn chơi game vui vẻ nha!',
+      'Game nào hay nhớ ib mình 😳',
+      'Đừng quên ghé nhóm Zalo nha!',
+      'Mình là linh vật giữ web nè ✨',
+      'Kéo mình rồi quăng thử đi!',
+      'Hack vui thôi, đừng hack quá nha~',
+      'Bạn tìm game gì để mình chỉ cho!'
+    ],
+    eng:[
+      'Hi there~ Try clicking me!',
+      'Have fun playing!',
+      'DM me if you find a good game 😳',
+      'Join our Zalo group!',
+      'I am the little guardian of this site ✨',
+      'Drag me and throw me!',
+      'Hack responsibly, okay~',
+      'Looking for a game? I can help!'
+    ]
+  };
+
+  var IDLE_MS=12000;
+  var FRICTION=0.992;
+  var RESTITUTION=0.78;
+  var MIN_SPEED=0.06;
+  var MAX_THROW=34;
+
+  var st={
+    x:0,y:0,vx:0,vy:0,w:92,h:92,
+    dragging:false,pid:null,offX:0,offY:0,
+    moved:0,samples:[]
+  };
+  var hideTimer=null, idleTimer=null, pokeTimer=null, lastTap=0;
+  var lastMsg={vn:-1,eng:-1};
+
+  function lang(){
+    var a=document.querySelector('.lang-btn.active');
+    return a && a.getAttribute('onclick') && a.getAttribute('onclick').indexOf('eng')>=0 ? 'eng' : 'vn';
+  }
+  function say(text,ms){
+    bubble.classList.toggle('from-right', st.x < 240);
+    bubble.textContent=text;
+    bubble.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(function(){ bubble.classList.remove('show'); }, ms||3000);
+  }
+  function randomMsg(){
+    var l=lang(), arr=MSGS[l];
+    var i=Math.floor(Math.random()*arr.length);
+    if(i===lastMsg[l]) i=(i+1)%arr.length;
+    lastMsg[l]=i;
+    return arr[i];
+  }
+  function apply(){ m.style.transform='translate3d('+st.x+'px,'+st.y+'px,0)'; }
+  function measure(){ st.w=m.offsetWidth||92; st.h=m.offsetHeight||92; }
+  function maxX(){ return Math.max(0, window.innerWidth - st.w); }
+  function maxY(){ return Math.max(0, window.innerHeight - st.h); }
+  function clamp(){
+    st.x=Math.max(0,Math.min(maxX(),st.x));
+    st.y=Math.max(0,Math.min(maxY(),st.y));
+  }
+  function place(){ measure(); st.x=maxX()-18; st.y=maxY()-18; apply(); }
+
+  function poke(){
+    if(reduceMotion) return;
+    m.classList.remove('poke');
+    void m.offsetWidth;
+    m.classList.add('poke');
+    clearTimeout(pokeTimer);
+    pokeTimer=setTimeout(function(){ m.classList.remove('poke'); },520);
+  }
+  function wake(){
+    m.classList.remove('sleeping');
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(sleep, IDLE_MS);
+  }
+  function sleep(){
+    if(st.dragging || Math.abs(st.vx)>0.2 || Math.abs(st.vy)>0.2){
+      idleTimer=setTimeout(sleep, 2000);
+      return;
+    }
+    m.classList.add('sleeping');
+    bubble.classList.remove('show');
+  }
+  function toggleLang(){
+    var target = lang()==='eng' ? 'vn' : 'eng';
+    if(typeof window.switchGlobalLang==='function') window.switchGlobalLang(target);
+    else {
+      var btn=document.querySelector('.lang-btn[onclick*="'+target+'"]');
+      if(btn) btn.click();
+    }
+    say(target==='eng' ? 'Changed to English ✨' : 'Đã thay đổi sang tiếng Việt ✨', 3200);
+    wake();
+  }
+  function onTap(){
+    var now=performance.now();
+    if(now-lastTap<360){ lastTap=0; toggleLang(); }
+    else { lastTap=now; poke(); say(randomMsg()); }
+    wake();
+  }
+
+  function onDown(e){
+    if(e.button!==undefined && e.button!==0) return;
+    measure();
+    st.dragging=true; st.pid=e.pointerId;
+    st.offX=e.clientX-st.x; st.offY=e.clientY-st.y;
+    st.moved=0; st.vx=0; st.vy=0;
+    st.samples=[{x:e.clientX,y:e.clientY,t:performance.now()}];
+    m.classList.add('grabbing');
+    if(m.setPointerCapture) m.setPointerCapture(e.pointerId);
+    wake();
+    e.preventDefault();
+  }
+  function onMove(e){
+    if(!st.dragging || e.pointerId!==st.pid) return;
+    var nx=e.clientX-st.offX, ny=e.clientY-st.offY;
+    st.moved+=Math.abs(nx-st.x)+Math.abs(ny-st.y);
+    st.x=Math.max(0,Math.min(maxX(),nx));
+    st.y=Math.max(0,Math.min(maxY(),ny));
+    apply();
+    st.samples.push({x:e.clientX,y:e.clientY,t:performance.now()});
+    if(st.samples.length>6) st.samples.shift();
+    wake();
+    e.preventDefault();
+  }
+  function onUp(e){
+    if(!st.dragging || e.pointerId!==st.pid) return;
+    st.dragging=false;
+    m.classList.remove('grabbing');
+    try{ if(m.releasePointerCapture) m.releasePointerCapture(e.pointerId); }catch(_){}
+    var s=st.samples, now=performance.now();
+    if(s.length>=2){
+      var a=s[0], b=s[s.length-1];
+      var dt=Math.max(1, b.t-a.t);
+      if(now-b.t<120){
+        st.vx=(b.x-a.x)/dt*16;
+        st.vy=(b.y-a.y)/dt*16;
+      }
+    }
+    var sp=Math.sqrt(st.vx*st.vx+st.vy*st.vy);
+    if(sp>MAX_THROW){ st.vx=st.vx/sp*MAX_THROW; st.vy=st.vy/sp*MAX_THROW; }
+    if(st.moved<8) onTap(); else lastTap=0;
+    wake();
+    e.preventDefault();
+  }
+  function onCancel(){
+    if(!st.dragging) return;
+    st.dragging=false;
+    m.classList.remove('grabbing');
+    wake();
+  }
+
+  m.addEventListener('pointerdown',onDown);
+  m.addEventListener('pointermove',onMove);
+  m.addEventListener('pointerup',onUp);
+  m.addEventListener('pointercancel',onCancel);
+  m.addEventListener('lostpointercapture',onCancel);
+
+  m.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); poke(); say(randomMsg()); wake(); }
+    else if(e.key==='l'||e.key==='L'){ e.preventDefault(); toggleLang(); }
+  });
+
+  var lastT=0;
+  function tick(t){
+    if(!lastT) lastT=t;
+    var dt=Math.min(34, t-lastT)/16;
+    lastT=t;
+    if(!st.dragging){
+      var f=Math.pow(FRICTION, dt);
+      st.vx*=f; st.vy*=f;
+      st.x+=st.vx*dt; st.y+=st.vy*dt;
+      var bounced=false;
+      if(st.x<0){ st.x=0; st.vx=Math.abs(st.vx)*RESTITUTION; bounced=true; }
+      else if(st.x>maxX()){ st.x=maxX(); st.vx=-Math.abs(st.vx)*RESTITUTION; bounced=true; }
+      if(st.y<0){ st.y=0; st.vy=Math.abs(st.vy)*RESTITUTION; bounced=true; }
+      else if(st.y>maxY()){ st.y=maxY(); st.vy=-Math.abs(st.vy)*RESTITUTION; bounced=true; }
+      if(bounced && Math.abs(st.vx)+Math.abs(st.vy)>2) poke();
+      if(Math.abs(st.vx)<MIN_SPEED) st.vx=0;
+      if(Math.abs(st.vy)<MIN_SPEED) st.vy=0;
+      apply();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function look(x,y){
+    if(m.classList.contains('sleeping')) return;
+    var r=m.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var dx=x-cx, dy=y-cy;
+    var d=Math.sqrt(dx*dx+dy*dy)||1;
+    var max=4.2;
+    var ox=dx/d*max, oy=dy/d*max;
+    pupils.forEach(function(p){ p.setAttribute('transform','translate('+ox.toFixed(2)+' '+oy.toFixed(2)+')'); });
+  }
+  document.addEventListener('mousemove',function(e){ look(e.clientX,e.clientY); },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(e.touches && e.touches[0]) look(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:true});
+
+  window.addEventListener('resize',function(){ measure(); clamp(); apply(); });
+
+  place();
+  wake();
+  requestAnimationFrame(tick);
+  setTimeout(function(){ say('Nhấn đúp vô linh vật để thay đổi ngôn ngữ nha!', 5200); }, 1200);
+})();
 </script>
 
 </body>
