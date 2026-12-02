@@ -720,6 +720,36 @@
 @media (prefers-reduced-motion: reduce){
   #mascot svg, #mascot.poke svg, #mascot.sleeping #mascotZzz{ animation:none; }
 }
+
+/* ===== ADMIN MODAL ===== */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20000;padding:16px;}
+.admin-overlay.show{display:flex;}
+.admin-modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:#121225;border:1px solid #3a2a6a;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);color:#eee;}
+.admin-modal header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #2d2550;position:sticky;top:0;background:#121225;z-index:1;}
+.admin-modal h3{margin:0;font-size:20px;color:#cdb7ff;}
+.admin-close{background:#2a2048;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:bold;}
+.admin-body{padding:18px;}
+.admin-body .field{margin-bottom:14px;}
+.admin-body label{display:block;margin-bottom:6px;font-weight:700;color:#d8ccff;}
+.admin-body input[type=text],.admin-body input[type=password],.admin-body textarea,.admin-body select{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid #4a3a7a;background:#1a1830;color:#fff;font-size:14px;}
+.admin-body textarea{min-height:110px;resize:vertical;}
+.admin-body .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:640px){.admin-body .row{grid-template-columns:1fr;}}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.admin-btn{padding:11px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;}
+.admin-btn.primary{background:linear-gradient(135deg,#7c5cff,#b44cff);color:#fff;}
+.admin-btn.secondary{background:#2a2048;color:#fff;}
+.admin-btn.danger{background:#5a2030;color:#fff;}
+.admin-note{font-size:12px;color:#b8afd6;line-height:1.5;margin-top:8px;}
+.admin-status{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;display:none;white-space:pre-wrap;word-break:break-word;}
+.admin-status.show{display:block;}
+.admin-status.ok{background:#163321;color:#9ef0b3;border:1px solid #2e6b45;}
+.admin-status.err{background:#33161c;color:#ffb3c0;border:1px solid #6b2e3e;}
+.admin-status.info{background:#1a2440;color:#b9d4ff;border:1px solid #35507a;}
+.admin-preview{max-width:180px;max-height:180px;border-radius:10px;margin-top:8px;display:none;border:1px solid #4a3a7a;}
+.admin-preview.show{display:block;}
+.admin-hr{border:none;border-top:1px solid #2d2550;margin:18px 0;}
+.admin-small{font-size:12px;color:#aaa;}
 </style>
 </head>
 <body>
@@ -11399,6 +11429,102 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
      ====================================================================== -->
 
 
+<!-- ADMIN MODAL -->
+<div id="adminOverlay" class="admin-overlay" aria-hidden="true">
+  <div class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin">
+    <header>
+      <h3 id="adminTitle">Admin</h3>
+      <button class="admin-close" id="adminCloseBtn" type="button">Đóng</button>
+    </header>
+    <div class="admin-body">
+      <div id="adminAskView">
+        <p style="font-size:16px;margin:0 0 16px;">Bạn có phải Admin không?</p>
+        <div class="admin-actions">
+          <button class="admin-btn primary" id="adminYesBtn" type="button">Có</button>
+          <button class="admin-btn secondary" id="adminNoBtn" type="button">Không</button>
+        </div>
+      </div>
+
+      <div id="adminKeyView" style="display:none;">
+        <p style="font-size:16px;margin:0 0 12px;">Cho mình xin chìa khóa nha.</p>
+        <div class="field">
+          <label for="adminKeyInput">Chìa khóa</label>
+          <input id="adminKeyInput" type="password" placeholder="Nhập chìa khóa..." autocomplete="off">
+        </div>
+        <div class="admin-actions">
+          <button class="admin-btn primary" id="adminKeySubmit" type="button">Xác nhận</button>
+          <button class="admin-btn secondary" id="adminKeyBack" type="button">Quay lại</button>
+        </div>
+        <div id="adminKeyStatus" class="admin-status"></div>
+      </div>
+
+      <div id="adminPanelView" style="display:none;">
+        <div class="field">
+          <label for="adminGameImage">Ảnh game</label>
+          <input id="adminGameImage" type="file" accept="image/*">
+          <img id="adminImagePreview" class="admin-preview" alt="Preview">
+        </div>
+        <div class="field">
+          <label for="adminGameName">Tên game (Ngày đăng: dd-mm-yyyy)</label>
+          <input id="adminGameName" type="text" placeholder="Ví dụ: Hero Dino (Ngày đăng: 21-11-2026)">
+        </div>
+        <div class="field">
+          <label for="adminGameCategory">Thể loại (cách nhau bằng dấu phẩy, VN và ENG)</label>
+          <input id="adminGameCategory" type="text" placeholder="Ví dụ: Nhập vai,RPG,Nhàn rỗi,Idle RPG">
+          <div class="admin-note">Nên nhập cả tên VN và ENG để bộ lọc hoạt động tốt ở cả 2 ngôn ngữ.</div>
+        </div>
+        <div class="field">
+          <label for="adminGameDesc">Mô tả chi tiết (Tiếng Việt)</label>
+          <textarea id="adminGameDesc" placeholder="Nhập mô tả chi tiết bằng tiếng Việt..."></textarea>
+        </div>
+        <div class="field">
+          <label for="adminGameVideo">Link Video tham khảo lối chơi (YouTube)</label>
+          <input id="adminGameVideo" type="text" placeholder="https://www.youtube.com/watch?v=... hoặc https://youtu.be/...">
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-btn primary" id="adminAddGameBtn" type="button">Thêm game</button>
+          <button class="admin-btn secondary" id="adminClearBtn" type="button">Xóa form</button>
+        </div>
+        <div id="adminPanelStatus" class="admin-status"></div>
+
+        <hr class="admin-hr">
+        <h4 style="margin:0 0 10px;color:#cdb7ff;">Cài đặt GitHub tự động cập nhật (tuỳ chọn)</h4>
+        <div class="admin-note">Để tự động upload ảnh và cập nhật file HTML lên GitHub, nhập thông tin bên dưới. Token được lưu trong <code>localStorage</code> của trình duyệt trên máy bạn.</div>
+        <div class="row" style="margin-top:12px;">
+          <div class="field">
+            <label for="ghToken">GitHub Token (PAT)</label>
+            <input id="ghToken" type="password" placeholder="ghp_...">
+          </div>
+          <div class="field">
+            <label for="ghRepo">Repo (owner/repo)</label>
+            <input id="ghRepo" type="text" placeholder="username/repo">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="ghBranch">Branch</label>
+            <input id="ghBranch" type="text" placeholder="main">
+          </div>
+          <div class="field">
+            <label for="ghHtmlPath">Đường dẫn file HTML trong repo</label>
+            <input id="ghHtmlPath" type="text" placeholder="index.html">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ghImageDir">Thư mục ảnh trong repo</label>
+          <input id="ghImageDir" type="text" placeholder="images/games">
+        </div>
+        <div class="admin-actions">
+          <button class="admin-btn secondary" id="adminSaveGhBtn" type="button">Lưu cài đặt GitHub</button>
+          <button class="admin-btn danger" id="adminClearGhBtn" type="button">Xóa cài đặt GitHub</button>
+        </div>
+        <div id="adminGhStatus" class="admin-status"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ======================================================================
      PHẦN 7: LINH VẬT (mascot)
      - Kéo/thả để quăng, đụng rìa màn hình sẽ nảy lại
@@ -11693,6 +11819,276 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 </script>
 
 
+
+<script>
+/* ===== ADMIN / ADD GAME ===== */
+(function(){
+  var overlay=document.getElementById('adminOverlay');
+  if(!overlay) return;
+  var askView=document.getElementById('adminAskView');
+  var keyView=document.getElementById('adminKeyView');
+  var panelView=document.getElementById('adminPanelView');
+  var keyInput=document.getElementById('adminKeyInput');
+  var keyStatus=document.getElementById('adminKeyStatus');
+  var panelStatus=document.getElementById('adminPanelStatus');
+  var ghStatus=document.getElementById('adminGhStatus');
+  var preview=document.getElementById('adminImagePreview');
+  var ADMIN_KEY='Ultraflo';
+  var GH_KEY='mp_admin_gh_settings';
+
+  function showStatus(el,msg,type){
+    el.textContent=msg;
+    el.className='admin-status show '+(type||'info');
+  }
+  function hideStatus(el){ el.className='admin-status'; el.textContent=''; }
+  function showView(name){
+    askView.style.display=name==='ask'?'block':'none';
+    keyView.style.display=name==='key'?'block':'none';
+    panelView.style.display=name==='panel'?'block':'none';
+    hideStatus(keyStatus);
+  }
+  function openAsk(){ overlay.classList.add('show'); overlay.setAttribute('aria-hidden','false'); showView('ask'); }
+  function closeAll(){ overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); hideStatus(keyStatus); hideStatus(panelStatus); }
+  window.__mpOpenAdminAsk=openAsk;
+
+  document.getElementById('adminCloseBtn').addEventListener('click', closeAll);
+  document.getElementById('adminNoBtn').addEventListener('click', closeAll);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) closeAll(); });
+  document.getElementById('adminYesBtn').addEventListener('click', function(){ showView('key'); keyInput.value=''; keyInput.focus(); });
+  document.getElementById('adminKeyBack').addEventListener('click', function(){ showView('ask'); });
+  document.getElementById('adminKeySubmit').addEventListener('click', function(){
+    if(keyInput.value===ADMIN_KEY){ showView('panel'); loadGhSettings(); hideStatus(panelStatus); }
+    else showStatus(keyStatus,'Chìa khóa không đúng.','err');
+  });
+  keyInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('adminKeySubmit').click(); } });
+
+  function loadGhSettings(){
+    try{
+      var s=JSON.parse(localStorage.getItem(GH_KEY)||'{}');
+      document.getElementById('ghToken').value=s.token||'';
+      document.getElementById('ghRepo').value=s.repo||'';
+      document.getElementById('ghBranch').value=s.branch||'main';
+      document.getElementById('ghHtmlPath').value=s.htmlPath||'index.html';
+      document.getElementById('ghImageDir').value=s.imageDir||'images';
+    }catch(_){}
+  }
+  function getGhSettings(){
+    return {
+      token:document.getElementById('ghToken').value.trim(),
+      repo:document.getElementById('ghRepo').value.trim(),
+      branch:document.getElementById('ghBranch').value.trim()||'main',
+      htmlPath:document.getElementById('ghHtmlPath').value.trim()||'index.html',
+      imageDir:(document.getElementById('ghImageDir').value.trim()||'images').replace(/^\/+|\/+$/g,'')
+    };
+  }
+  document.getElementById('adminSaveGhBtn').addEventListener('click', function(){
+    localStorage.setItem(GH_KEY, JSON.stringify(getGhSettings()));
+    showStatus(ghStatus,'Đã lưu cài đặt GitHub vào trình duyệt.','ok');
+  });
+  document.getElementById('adminClearGhBtn').addEventListener('click', function(){
+    localStorage.removeItem(GH_KEY); loadGhSettings();
+    showStatus(ghStatus,'Đã xóa cài đặt GitHub.','info');
+  });
+
+  document.getElementById('adminGameImage').addEventListener('change', function(e){
+    var f=e.target.files&&e.target.files[0];
+    if(!f){ preview.src=''; preview.classList.remove('show'); return; }
+    var r=new FileReader();
+    r.onload=function(ev){ preview.src=ev.target.result; preview.classList.add('show'); };
+    r.readAsDataURL(f);
+  });
+
+  document.getElementById('adminClearBtn').addEventListener('click', function(){
+    ['adminGameName','adminGameCategory','adminGameDesc','adminGameVideo'].forEach(function(id){ document.getElementById(id).value=''; });
+    document.getElementById('adminGameImage').value='';
+    preview.src=''; preview.classList.remove('show');
+    hideStatus(panelStatus);
+  });
+
+  function slugify(s){
+    return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'game';
+  }
+  function escHtml(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function nl2brSafe(s){
+    return escHtml(s).replace(/\r\n|\r|\n/g,'<br>\n      ');
+  }
+  function parseNameDate(input){
+    var m=String(input||'').trim().match(/^(.*)\((Ngày đăng|Release date)\s*:\s*([0-9]{1,2}-[0-9]{1,2}-[0-9]{4})\)\s*$/i);
+    if(m) return {name:m[1].trim(), date:m[3].trim()};
+    return {name:String(input||'').trim(), date:new Date().toISOString().slice(0,10).split('-').reverse().join('-')};
+  }
+  function ytId(url){
+    var m=String(url||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+    return m?m[1]:'';
+  }
+  function toEmbed(url){
+    var id=ytId(url);
+    return id?'https://www.youtube.com/embed/'+id: String(url||'').trim();
+  }
+  async function translateViToEn(text){
+    var q=String(text||'').trim();
+    if(!q) return '';
+    var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=vi&tl=en&dt=t&q='+encodeURIComponent(q);
+    var res=await fetch(url);
+    if(!res.ok) throw new Error('Translate HTTP '+res.status);
+    var data=await res.json();
+    var out='';
+    if(Array.isArray(data)&&Array.isArray(data[0])){
+      data[0].forEach(function(part){ if(part&&part[0]) out+=part[0]; });
+    }
+    return out||q;
+  }
+  function buildDescHtmlVi(desc){
+    return '      <strong>+ Lối chơi</strong><br>\n      '+nl2brSafe(desc)+'\n      <br><br>\n      <strong>+ Hack</strong><br>\n      - (Cập nhật sau)';
+  }
+  function buildDescHtmlEn(desc){
+    return '      <strong>+ Gameplay</strong><br>\n      '+nl2brSafe(desc)+'\n      <br><br>\n      <strong>+ Mod / Hack</strong><br>\n      - (To be updated)';
+  }
+  function buildCard(opts){
+    var isEn=opts.lang==='en';
+    var dateLabel=isEn?'Release date':'Ngày đăng';
+    var toggle=isEn?'View details':'Xem chi tiết';
+    var descLabel=isEn?'Detailed Description (Click to expand/collapse)':'Mô tả chi tiết (Nhấn để mở/đóng)';
+    var videoLabel=isEn?'Gameplay Video':'Video tham khảo lối chơi';
+    var descId=opts.slug+'-desc-'+opts.lang;
+    var title=escHtml(opts.name)+' ('+dateLabel+': '+escHtml(opts.date)+')';
+    var imgSrc=escHtml(opts.imgSrc);
+    var videoSrc=escHtml(opts.videoSrc);
+    var cat=escHtml(opts.category);
+    var dataName=escHtml(opts.name);
+    var descHtml=isEn?buildDescHtmlEn(opts.desc):buildDescHtmlVi(opts.desc);
+    return '\n<div class="new-game-item collapsed" data-game-name="'+dataName+'" data-category="'+cat+'">\n'
+      +'  <div class="game-header">\n'
+      +'    <div class="game-title-date neon-yellow">'+title+'</div>\n'
+      +'    <span class="toggle-btn" onclick="toggleGame(this)">'+toggle+'</span>\n'
+      +'  </div>\n'
+      +'  <div class="game-content">\n'
+      +'    <img loading="lazy" src="'+imgSrc+'" alt="'+dataName+'" class="game-image">\n'
+      +'    <div class="description-toggle neon-green" onclick="toggleDescription(\''+descId+'\')">\n'
+      +'      '+descLabel+'\n'
+      +'    </div>\n'
+      +'    <div id="'+descId+'" class="description-content">\n'
+      +descHtml+'\n'
+      +'    </div>\n'
+      +'    <div class="video-title neon-green">'+videoLabel+'</div>\n'
+      +'    <iframe loading="lazy" class="script-video" src="'+videoSrc+'" title="'+dataName+' Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>\n'
+      +'  </div>\n'
+      +'</div>\n';
+  }
+
+  function ghHeaders(token){
+    return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
+  }
+  async function ghGetFile(gh, path){
+    var url='https://api.github.com/repos/'+gh.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(gh.branch);
+    var res=await fetch(url,{headers:ghHeaders(gh.token)});
+    if(res.status===404) return null;
+    if(!res.ok) throw new Error('GitHub GET '+path+' thất bại: '+res.status);
+    return await res.json();
+  }
+  function b64FromUtf8(str){
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function b64FromArrayBuffer(buf){
+    var bytes=new Uint8Array(buf); var bin=''; var chunk=0x8000;
+    for(var i=0;i<bytes.length;i+=chunk){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+chunk)); }
+    return btoa(bin);
+  }
+  async function ghPutFile(gh, path, contentB64, message, sha){
+    var url='https://api.github.com/repos/'+gh.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/');
+    var body={message:message, content:contentB64, branch:gh.branch};
+    if(sha) body.sha=sha;
+    var res=await fetch(url,{method:'PUT',headers:ghHeaders(gh.token),body:JSON.stringify(body)});
+    if(!res.ok){ var t=await res.text(); throw new Error('GitHub PUT '+path+' thất bại: '+res.status+' '+t.slice(0,200)); }
+    return await res.json();
+  }
+
+  function insertCardToDom(containerId, cardHtml){
+    var container=document.getElementById(containerId);
+    if(!container) return;
+    var wrap=document.createElement('div');
+    wrap.innerHTML=cardHtml.trim();
+    var node=wrap.firstElementChild;
+    container.insertAdjacentElement('afterbegin', node);
+  }
+
+  function patchHtmlSource(html, vnCard, enCard){
+    var vnAnchor='<div id="new-hacks-vn">';
+    var enAnchor='<div id="new-hacks-eng" style="display:none;">';
+    var vi=html.indexOf(vnAnchor);
+    var ei=html.indexOf(enAnchor);
+    if(vi!==-1){
+      html=html.slice(0,vi+vnAnchor.length)+vnCard+html.slice(vi+vnAnchor.length);
+      if(ei>vi) ei+=vnCard.length;
+    }
+    if(ei!==-1) html=html.slice(0,ei+enAnchor.length)+enCard+html.slice(ei+enAnchor.length);
+    return html;
+  }
+
+  document.getElementById('adminAddGameBtn').addEventListener('click', async function(){
+    hideStatus(panelStatus);
+    var btn=this; btn.disabled=true;
+    try{
+      var nameInput=document.getElementById('adminGameName').value.trim();
+      var category=document.getElementById('adminGameCategory').value.trim()||'Nhập vai,RPG';
+      var descVi=document.getElementById('adminGameDesc').value.trim();
+      var videoInput=document.getElementById('adminGameVideo').value.trim();
+      var file=document.getElementById('adminGameImage').files[0];
+      if(!nameInput || !descVi || !videoInput || !file){ showStatus(panelStatus,'Vui lòng nhập đủ: ảnh, tên game, mô tả, link video.','err'); return; }
+
+      var nd=parseNameDate(nameInput);
+      var slug=slugify(nd.name)+'-'+nd.date.replace(/[^0-9]/g,'');
+      var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      var imgFileName=slug+'.'+ext;
+      var videoSrc=toEmbed(videoInput);
+
+      showStatus(panelStatus,'Đang dịch mô tả sang tiếng Anh...','info');
+      var descEn=descVi;
+      try{ descEn=await translateViToEn(descVi); }
+      catch(e){ descEn=descVi; showStatus(panelStatus,'Không tự dịch được (sẽ dùng tạm nội dung tiếng Việt cho ENG). Bạn có thể chỉnh sau.\n'+e.message,'info'); }
+
+      var gh=getGhSettings();
+      var imgSrc=imgFileName;
+      var usedGithub=false;
+      if(gh.token && gh.repo){
+        try{
+          showStatus(panelStatus,'Đang upload ảnh lên GitHub...','info');
+          var imgPath=gh.imageDir? (gh.imageDir+'/'+imgFileName):imgFileName;
+          var imgBuf=await file.arrayBuffer();
+          var imgB64=b64FromArrayBuffer(imgBuf);
+          var existingImg=await ghGetFile(gh,imgPath);
+          await ghPutFile(gh,imgPath,imgB64,'Add game image: '+nd.name, existingImg?existingImg.sha:null);
+          imgSrc=imgPath;
+
+          showStatus(panelStatus,'Đang cập nhật file HTML trên GitHub...','info');
+          var htmlFile=await ghGetFile(gh,gh.htmlPath);
+          if(!htmlFile) throw new Error('Không tìm thấy file HTML trong repo: '+gh.htmlPath);
+          var htmlContent=decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,''))));
+          var vnCard=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descVi});
+          var enCard=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descEn});
+          htmlContent=patchHtmlSource(htmlContent, vnCard, enCard);
+          await ghPutFile(gh,gh.htmlPath,b64FromUtf8(htmlContent),'Add game: '+nd.name, htmlFile.sha);
+          usedGithub=true;
+        }catch(e){
+          showStatus(panelStatus,'Lỗi GitHub: '+e.message+'\nGame vẫn sẽ được thêm tạm vào trang hiện tại.','err');
+        }
+      }
+
+      var domImgSrc=usedGithub ? imgSrc : URL.createObjectURL(file);
+      var vnCardDom=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi});
+      var enCardDom=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn});
+      insertCardToDom('new-hacks-vn', vnCardDom);
+      insertCardToDom('new-hacks-eng', enCardDom);
+
+      showStatus(panelStatus, (usedGithub?'Đã thêm game, upload ảnh và cập nhật GitHub thành công.':'Đã thêm game vào trang hiện tại (chưa cấu hình GitHub hoặc GitHub lỗi).') + '\nTên: '+nd.name, usedGithub?'ok':'info');
+    }finally{
+      btn.disabled=false;
+    }
+  });
+})();
+</script>
 <script>
 /* =====================================================================
    LINH VẬT — vật lý, kéo/thả, nảy rìa, nhấn đúp đổi ngôn ngữ, tự ngủ
@@ -11739,6 +12135,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     moved:0,samples:[]
   };
   var hideTimer=null, idleTimer=null, pokeTimer=null, lastTap=0;
+  var tapCount=0, tapTimer=null;
   var lastMsg={vn:-1,eng:-1};
 
   function lang(){
@@ -11800,11 +12197,27 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     say(target==='eng' ? 'Changed to English ✨' : 'Đã thay đổi sang tiếng Việt ✨', 3200);
     wake();
   }
+  function openAdminAsk(){
+    if(typeof window.__mpOpenAdminAsk==='function') window.__mpOpenAdminAsk();
+  }
   function onTap(){
-    var now=performance.now();
-    if(now-lastTap<360){ lastTap=0; toggleLang(); }
-    else { lastTap=now; poke(); say(randomMsg()); }
-    wake();
+    tapCount++;
+    clearTimeout(tapTimer);
+    if(tapCount>=3){
+      tapCount=0;
+      poke();
+      say('Ủa? Bạn muốn gì đó nè...', 1800);
+      setTimeout(openAdminAsk, 350);
+      wake();
+      return;
+    }
+    tapTimer=setTimeout(function(){
+      var c=tapCount;
+      tapCount=0;
+      if(c===2){ toggleLang(); }
+      else { poke(); say(randomMsg()); }
+      wake();
+    }, 420);
   }
 
   function onDown(e){
