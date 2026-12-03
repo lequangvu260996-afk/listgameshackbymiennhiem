@@ -11861,6 +11861,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
   var panelStatus=document.getElementById('adminPanelStatus');
   var ghStatus=document.getElementById('adminGhStatus');
   var preview=document.getElementById('adminImagePreview');
+  var selectedImageData=null;
   var modeAddBtn=document.getElementById('adminModeAdd');
   var modeEditBtn=document.getElementById('adminModeEdit');
   var modeDeleteBtn=document.getElementById('adminModeDelete');
@@ -11930,16 +11931,22 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 
   document.getElementById('adminGameImage').addEventListener('change', function(e){
     var f=e.target.files&&e.target.files[0];
-    if(!f){ preview.src=''; preview.classList.remove('show'); return; }
+    if(!f){ selectedImageData=null; preview.src=''; preview.classList.remove('show'); return; }
     var r=new FileReader();
-    r.onload=function(ev){ preview.src=ev.target.result; preview.classList.add('show'); };
+    r.onload=function(ev){
+      var dataUrl=ev.target.result;
+      var base64=String(dataUrl).split(',')[1]||'';
+      selectedImageData={dataUrl:dataUrl, base64:base64, name:f.name, type:f.type};
+      preview.src=dataUrl; preview.classList.add('show');
+    };
+    r.onerror=function(){ selectedImageData=null; showStatus(panelStatus,'Không đọc được file ảnh. Hãy chọn lại ảnh.','err'); };
     r.readAsDataURL(f);
   });
 
   document.getElementById('adminClearBtn').addEventListener('click', function(){
     ['adminGameName','adminGameCategory','adminGameDesc','adminGameVideo','adminImageName'].forEach(function(id){ document.getElementById(id).value=''; });
     document.getElementById('adminGameHot').checked=false;
-    document.getElementById('adminGameImage').value='';
+    document.getElementById('adminGameImage').value=''; selectedImageData=null;
     preview.src=''; preview.classList.remove('show');
     hideStatus(panelStatus);
   });
@@ -12157,7 +12164,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     document.getElementById('adminGameVideo').value=info.video;
     document.getElementById('adminGameHot').checked=!!info.hot;
     document.getElementById('adminImageName').value=(info.img||'').split('/').pop()||'';
-    document.getElementById('adminGameImage').value='';
+    document.getElementById('adminGameImage').value=''; selectedImageData=null;
     if(info.img){ preview.src=info.img; preview.classList.add('show'); } else { preview.src=''; preview.classList.remove('show'); }
   });
   document.addEventListener('click', function(e){
@@ -12277,8 +12284,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
       try{
         showStatus(panelStatus,'Đang upload ảnh lên GitHub...','info');
         var imgPath=gh.imageDir? (gh.imageDir+'/'+imgFileName):imgFileName;
-        var imgBuf=await file.arrayBuffer();
-        var imgB64=b64FromArrayBuffer(imgBuf);
+        if(!selectedImageData || !selectedImageData.base64) throw new Error('Chưa đọc được dữ liệu ảnh. Hãy chọn lại ảnh.');
+        var imgB64=selectedImageData.base64;
         var existingImg=await ghGetFile(gh,imgPath);
         await ghPutFile(gh,imgPath,imgB64,'Add game image: '+nd.name, existingImg?existingImg.sha:null);
         imgSrc=imgPath;
@@ -12295,7 +12302,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
       }catch(e){ ghErr=e && e.message ? e.message : String(e); }
     } else { ghErr='Chưa cấu hình GitHub (thiếu Token hoặc Repo).'; }
 
-    var domImgSrc=usedGithub ? imgSrc : URL.createObjectURL(file);
+    var domImgSrc=usedGithub ? imgSrc : (selectedImageData ? selectedImageData.dataUrl : URL.createObjectURL(file));
     insertCardToDom('new-hacks-vn', buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi,hot:hot}));
     insertCardToDom('new-hacks-eng', buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn,hot:hot}));
     if(usedGithub) showStatus(panelStatus,'Đã thêm game, upload ảnh và cập nhật GitHub thành công.\nTên: '+nd.name,'ok');
@@ -12332,8 +12339,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
           showStatus(panelStatus,'Đang upload ảnh mới lên GitHub...','info');
           var imgFileName=getImageFileName(file, slug);
           var imgPath=gh.imageDir? (gh.imageDir+'/'+imgFileName):imgFileName;
-          var imgBuf=await file.arrayBuffer();
-          var imgB64=b64FromArrayBuffer(imgBuf);
+          if(!selectedImageData || !selectedImageData.base64) throw new Error('Chưa đọc được dữ liệu ảnh. Hãy chọn lại ảnh.');
+          var imgB64=selectedImageData.base64;
           var existingImg=await ghGetFile(gh,imgPath);
           await ghPutFile(gh,imgPath,imgB64,'Update game image: '+nd.name, existingImg?existingImg.sha:null);
           imgSrc=imgPath;
@@ -12360,7 +12367,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     } else { ghErr='Chưa cấu hình GitHub (thiếu Token hoặc Repo).'; }
 
     var domImgSrc=imgSrc;
-    if(file && !usedGithub) domImgSrc=URL.createObjectURL(file);
+    if(file && !usedGithub) domImgSrc=(selectedImageData ? selectedImageData.dataUrl : URL.createObjectURL(file));
     var newVn=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi,hot:hot});
     var newEn=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn,hot:hot});
     var vnWrap=document.createElement('div'); vnWrap.innerHTML=newVn.trim(); var vnNode=vnWrap.firstElementChild;
@@ -12412,7 +12419,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     document.getElementById('adminGameName').value=''; document.getElementById('adminGameCategory').value='';
     document.getElementById('adminGameDesc').value=''; document.getElementById('adminGameVideo').value='';
     document.getElementById('adminImageName').value=''; document.getElementById('adminGameHot').checked=false;
-    document.getElementById('adminGameImage').value=''; preview.src=''; preview.classList.remove('show');
+    document.getElementById('adminGameImage').value=''; selectedImageData=null; preview.src=''; preview.classList.remove('show');
 
     if(usedGithub) showStatus(panelStatus,'Đã xóa game và cập nhật GitHub.\nTên: '+info.name,'ok');
     else showStatus(panelStatus,'Đã xóa game trên trang hiện tại nhưng CHƯA cập nhật GitHub.\nLý do: '+ghErr+'\nTên: '+info.name,'err');
