@@ -11479,8 +11479,20 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
             <div class="admin-note" id="adminImageNote" style="display:none;">Khi chỉnh sửa: để trống nếu muốn giữ ảnh cũ.</div>
           </div>
           <div class="field">
+            <label for="adminImageName">Tên file ảnh khi up lên GitHub</label>
+            <input id="adminImageName" type="text" placeholder="Ví dụ: CastleRivals (3-12-2026).jpg (để trống = tự đặt theo tên game)">
+            <div class="admin-note">Nhập đúng tên file bạn muốn. Nếu không ghi đuôi, code sẽ tự thêm đuôi của file đã chọn.</div>
+          </div>
+          <div class="field">
             <label for="adminGameName">Tên game (Ngày đăng: dd-mm-yyyy)</label>
             <input id="adminGameName" type="text" placeholder="Ví dụ: Hero Dino (Ngày đăng: 21-11-2026)">
+          </div>
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input id="adminGameHot" type="checkbox" style="width:auto;">
+              <span>Gắn nhãn HOT cho game này</span>
+            </label>
+            <div class="admin-note">Tích vào thì game sẽ có badge 🔥 HOT; bỏ tích thì không có.</div>
           </div>
           <div class="field">
             <label for="adminGameCategory">Thể loại (cách nhau bằng dấu phẩy, VN và ENG)</label>
@@ -11925,7 +11937,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
   });
 
   document.getElementById('adminClearBtn').addEventListener('click', function(){
-    ['adminGameName','adminGameCategory','adminGameDesc','adminGameVideo'].forEach(function(id){ document.getElementById(id).value=''; });
+    ['adminGameName','adminGameCategory','adminGameDesc','adminGameVideo','adminImageName'].forEach(function(id){ document.getElementById(id).value=''; });
+    document.getElementById('adminGameHot').checked=false;
     document.getElementById('adminGameImage').value='';
     preview.src=''; preview.classList.remove('show');
     hideStatus(panelStatus);
@@ -11980,6 +11993,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     var videoLabel=isEn?'Gameplay Video':'Video tham khảo lối chơi';
     var descId=opts.slug+'-desc-'+opts.lang;
     var title=escHtml(opts.name)+' ('+dateLabel+': '+escHtml(opts.date)+')';
+    var hotBadge=opts.hot?'\n      <div class="hot-badge">🔥 HOT</div>':'';
     var imgSrc=escHtml(opts.imgSrc);
     var videoSrc=escHtml(opts.videoSrc);
     var cat=escHtml(opts.category);
@@ -11987,9 +12001,11 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     var descHtml=isEn?buildDescHtmlEn(opts.desc):buildDescHtmlVi(opts.desc);
     return '\n<div class="new-game-item collapsed" data-game-name="'+dataName+'" data-category="'+cat+'">\n'
       +'  <div class="game-header">\n'
-      +'    <div class="game-title-date neon-yellow">'+title+'</div>\n'
+      +'    <div class="game-title-wrapper">\n'
+      +'      <div class="game-title-date neon-yellow">'+title+'</div>'+hotBadge+'\n'
+      +'    </div>\n'
       +'    <span class="toggle-btn" onclick="toggleGame(this)">'+toggle+'</span>\n'
-      +'  </div>\n'
+      +'  </div>\n' 
       +'  <div class="game-content">\n'
       +'    <img loading="lazy" src="'+imgSrc+'" alt="'+dataName+'" class="game-image">\n'
       +'    <div class="description-toggle neon-green" onclick="toggleDescription(\''+descId+'\')">\n'
@@ -12089,8 +12105,9 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim();
   }
   function cardToInfo(card){
-    var info={name:'',date:'',category:'',desc:'',video:'',img:''};
+    var info={name:'',date:'',category:'',desc:'',video:'',img:'',hot:false};
     if(!card) return info;
+    info.hot=!!card.querySelector('.hot-badge');
     info.category=card.getAttribute('data-category')||'';
     var t=card.querySelector('.game-title-date');
     var nd=parseNameDate(t?t.textContent:'');
@@ -12138,6 +12155,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     document.getElementById('adminGameCategory').value=info.category;
     document.getElementById('adminGameDesc').value=info.desc;
     document.getElementById('adminGameVideo').value=info.video;
+    document.getElementById('adminGameHot').checked=!!info.hot;
+    document.getElementById('adminImageName').value=(info.img||'').split('/').pop()||'';
     document.getElementById('adminGameImage').value='';
     if(info.img){ preview.src=info.img; preview.classList.add('show'); } else { preview.src=''; preview.classList.remove('show'); }
   });
@@ -12218,6 +12237,19 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     return html.slice(0,searchFrom)+out+html.slice(regionEnd);
   }
 
+  function getImageFileName(file, fallbackSlug){
+    var custom=document.getElementById('adminImageName').value.trim();
+    if(!custom) custom=fallbackSlug;
+    // keep user-provided name but strip path separators
+    custom=String(custom).replace(/[\\/]+/g,'-').trim();
+    if(!custom) custom=fallbackSlug;
+    var hasExt=/\.[A-Za-z0-9]{1,8}$/.test(custom);
+    if(hasExt) return custom;
+    var ext=(file && file.name && file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    return custom+'.'+ext;
+  }
+  function isHotChecked(){ return !!document.getElementById('adminGameHot').checked; }
+
   async function doAddGame(){
     var nameInput=document.getElementById('adminGameName').value.trim();
     var category=document.getElementById('adminGameCategory').value.trim()||'Nhập vai,RPG';
@@ -12228,8 +12260,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 
     var nd=parseNameDate(nameInput);
     var slug=slugify(nd.name)+'-'+nd.date.replace(/[^0-9]/g,'');
-    var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
-    var imgFileName=slug+'.'+ext;
+    var imgFileName=getImageFileName(file, slug);
+    var hot=isHotChecked();
     var videoSrc=toEmbed(videoInput);
 
     showStatus(panelStatus,'Đang dịch mô tả sang tiếng Anh...','info');
@@ -12255,8 +12287,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         var htmlFile=await ghGetFile(gh,gh.htmlPath);
         if(!htmlFile) throw new Error('Không tìm thấy file HTML trong repo: '+gh.htmlPath);
         var htmlContent=decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,''))));
-        var vnCard=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descVi});
-        var enCard=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descEn});
+        var vnCard=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descVi,hot:hot});
+        var enCard=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descEn,hot:hot});
         htmlContent=patchHtmlSource(htmlContent, vnCard, enCard);
         await ghPutFile(gh,gh.htmlPath,b64FromUtf8(htmlContent),'Add game: '+nd.name, htmlFile.sha);
         usedGithub=true;
@@ -12264,8 +12296,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     } else { ghErr='Chưa cấu hình GitHub (thiếu Token hoặc Repo).'; }
 
     var domImgSrc=usedGithub ? imgSrc : URL.createObjectURL(file);
-    insertCardToDom('new-hacks-vn', buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi}));
-    insertCardToDom('new-hacks-eng', buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn}));
+    insertCardToDom('new-hacks-vn', buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi,hot:hot}));
+    insertCardToDom('new-hacks-eng', buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn,hot:hot}));
     if(usedGithub) showStatus(panelStatus,'Đã thêm game, upload ảnh và cập nhật GitHub thành công.\nTên: '+nd.name,'ok');
     else showStatus(panelStatus,'Đã thêm game vào trang hiện tại nhưng CHƯA cập nhật GitHub.\nLý do: '+ghErr+'\nTên: '+nd.name,'err');
   }
@@ -12284,6 +12316,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     var nd=parseNameDate(nameInput);
     var oldInfo=cardToInfo(pair.vn);
     var slug=slugify(nd.name)+'-'+nd.date.replace(/[^0-9]/g,'');
+    var hot=isHotChecked();
     var videoSrc=toEmbed(videoInput);
     var imgSrc=oldInfo.img;
 
@@ -12297,8 +12330,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
       try{
         if(file){
           showStatus(panelStatus,'Đang upload ảnh mới lên GitHub...','info');
-          var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
-          var imgFileName=slug+'.'+ext;
+          var imgFileName=getImageFileName(file, slug);
           var imgPath=gh.imageDir? (gh.imageDir+'/'+imgFileName):imgFileName;
           var imgBuf=await file.arrayBuffer();
           var imgB64=b64FromArrayBuffer(imgBuf);
@@ -12316,8 +12348,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
           var m=htmlContent.match(new RegExp('data-game-name="'+oldInfo.name.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&')+'"[\\s\\S]*?<img[^>]+src="([^"]+)"','i'));
           if(m && m[1] && !/^blob:|^data:/i.test(m[1])) ghImgSrc=m[1];
         }
-        var vnCard=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:ghImgSrc,videoSrc:videoSrc,desc:descVi});
-        var enCard=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:ghImgSrc,videoSrc:videoSrc,desc:descEn});
+        var vnCard=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:ghImgSrc,videoSrc:videoSrc,desc:descVi,hot:hot});
+        var enCard=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:ghImgSrc,videoSrc:videoSrc,desc:descEn,hot:hot});
         var oldName=(pair.vn.getAttribute('data-game-name')||'').trim();
         htmlContent=replaceCardInHtml(htmlContent,'new-hacks-vn',selectedGameKey,oldName,vnCard);
         htmlContent=replaceCardInHtml(htmlContent,'new-hacks-eng',selectedGameKey,oldName,enCard);
@@ -12329,8 +12361,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 
     var domImgSrc=imgSrc;
     if(file && !usedGithub) domImgSrc=URL.createObjectURL(file);
-    var newVn=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi});
-    var newEn=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn});
+    var newVn=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descVi,hot:hot});
+    var newEn=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:domImgSrc,videoSrc:videoSrc,desc:descEn,hot:hot});
     var vnWrap=document.createElement('div'); vnWrap.innerHTML=newVn.trim(); var vnNode=vnWrap.firstElementChild;
     var enWrap=document.createElement('div'); enWrap.innerHTML=newEn.trim(); var enNode=enWrap.firstElementChild;
     pair.vn.replaceWith(vnNode);
@@ -12379,6 +12411,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     fillGameSelect();
     document.getElementById('adminGameName').value=''; document.getElementById('adminGameCategory').value='';
     document.getElementById('adminGameDesc').value=''; document.getElementById('adminGameVideo').value='';
+    document.getElementById('adminImageName').value=''; document.getElementById('adminGameHot').checked=false;
     document.getElementById('adminGameImage').value=''; preview.src=''; preview.classList.remove('show');
 
     if(usedGithub) showStatus(panelStatus,'Đã xóa game và cập nhật GitHub.\nTên: '+info.name,'ok');
