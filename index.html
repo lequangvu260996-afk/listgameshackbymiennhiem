@@ -922,36 +922,6 @@
 </div>
 -->
 <div id="new-hacks-vn">
-
-<div class="new-game-item collapsed" data-game-name="Jwgdjdh" data-category="Chiến thuật, Nhàn rỗi">
-  <div class="game-header">
-    <div class="game-title-wrapper">
-      <div class="game-title-date neon-yellow">Jwgdjdh (Ngày đăng: 3-12-2026)</div>
-      <div class="hot-badge">🔥 HOT</div>
-    </div>
-    <span class="toggle-btn" onclick="toggleGame(this)">Xem chi tiết</span>
-  </div>
-  <div class="game-content">
-    <img loading="lazy" src="CastleRivals%20(3-12-2026).jpg" alt="Jwgdjdh" class="game-image">
-    <div class="description-toggle neon-green" onclick="toggleDescription('jwgdjdh-3122026-desc-vn')">
-      Mô tả chi tiết (Nhấn để mở/đóng)
-    </div>
-    <div id="jwgdjdh-3122026-desc-vn" class="description-content">
-      Test xíu :(<br>
-      <br>
-            <br>
-      <br>
-            + Hack<br>
-      <br>
-            No
-    </div>
-    <div class="video-title neon-green">Video tham khảo lối chơi</div>
-    <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/QV0VMjiI2ds" title="Jwgdjdh Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  </div>
-</div>
-
->
-
 <div class="new-game-item collapsed" data-game-name="Hunters Origin" data-category="Nhập vai,RPG,Nhiều người chơi,Multiplayer">
     <div class="game-header">
       <div class="game-title-wrapper">
@@ -6140,36 +6110,6 @@ Quản lý ký túc xá, phát triển khóa học và thu hút các pháp sư �
      Bản dịch tiếng Anh của từng game. Giữ đúng thứ tự với phần tiếng Việt.
      ====================================================================== -->
 <div id="new-hacks-eng" style="display:none;">
-
-<div class="new-game-item collapsed" data-game-name="Jwgdjdh" data-category="Chiến thuật, Nhàn rỗi">
-  <div class="game-header">
-    <div class="game-title-wrapper">
-      <div class="game-title-date neon-yellow">Jwgdjdh (Release Date: 3-12-2026)</div>
-      <div class="hot-badge">🔥 HOT</div>
-    </div>
-    <span class="toggle-btn" onclick="toggleGame(this)">View details</span>
-  </div>
-  <div class="game-content">
-    <img loading="lazy" src="CastleRivals%20(3-12-2026).jpg" alt="Jwgdjdh" class="game-image">
-    <div class="description-toggle neon-green" onclick="toggleDescription('jwgdjdh-3122026-desc-en')">
-      Detailed Description (Click to expand/collapse)
-    </div>
-    <div id="jwgdjdh-3122026-desc-en" class="description-content">
-      A little test :(<br>
-      <br>
-            <br>
-      <br>
-            + Hacks<br>
-      <br>
-            No
-    </div>
-    <div class="video-title neon-green">Gameplay Video</div>
-    <iframe loading="lazy" class="script-video" src="https://www.youtube.com/embed/QV0VMjiI2ds" title="Jwgdjdh Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  </div>
-</div>
-
->
-
 <div class="new-game-item collapsed" data-game-name="Hunters Origin" data-category="Nhập vai,RPG,Nhiều người chơi,Multiplayer">
     <div class="game-header">
       <div class="game-title-wrapper">
@@ -11493,7 +11433,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
 <div id="adminOverlay" class="admin-overlay" aria-hidden="true">
   <div class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin">
     <header>
-      <h3 id="adminTitle">Admin <small style="font-size:11px;font-weight:normal;opacity:.7;">v8</small></h3>
+      <h3 id="adminTitle">Admin <small style="font-size:11px;font-weight:normal;opacity:.7;">v9</small></h3>
       <button class="admin-close" id="adminCloseBtn" type="button">Đóng</button>
     </header>
     <div class="admin-body">
@@ -12121,6 +12061,10 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
       +'</div>\n';
   }
 
+  function cleanStrayArrows(html){
+    return String(html||'').replace(/^[ \t]*>[ \t]*$/gm,'');
+  }
+
   function ghHeaders(token){
     return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
   }
@@ -12306,8 +12250,10 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         var tagRe=/<\/?div\b/gi; tagRe.lastIndex=startIdx;
         var depth=0, endIdx=-1, t;
         while((t=tagRe.exec(h))){
-          if(/^<\/div/i.test(t[0])){ depth--; if(depth===0){ endIdx=tagRe.lastIndex; break; } }
-          else depth++;
+          if(/^<\/div/i.test(t[0])){
+            depth--;
+            if(depth===0){ var gt=h.indexOf('>',tagRe.lastIndex); endIdx=gt===-1?tagRe.lastIndex:gt+1; break; }
+          } else depth++;
         }
         if(endIdx===-1) continue;
         var block=h.slice(startIdx,endIdx);
@@ -12397,7 +12343,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         showStatus(panelStatus,'Đang cập nhật file HTML trên GitHub...','info');
         var htmlFile=await ghGetFile(gh,gh.htmlPath);
         if(!htmlFile) throw new Error('Không tìm thấy file HTML trong repo: '+gh.htmlPath);
-        var htmlContent=decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,''))));
+        var htmlContent=cleanStrayArrows(decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,'')))));
         var vnCard=buildCard({lang:'vn',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descVi,hot:hot});
         var enCard=buildCard({lang:'en',name:nd.name,date:nd.date,slug:slug,category:category,imgSrc:imgSrc,videoSrc:videoSrc,desc:descEn,hot:hot});
         htmlContent=patchHtmlSource(htmlContent, vnCard, enCard);
@@ -12468,7 +12414,7 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         showStatus(panelStatus,'Đang cập nhật file HTML trên GitHub...','info');
         var htmlFile=await ghGetFile(gh,gh.htmlPath);
         if(!htmlFile) throw new Error('Không tìm thấy file HTML trong repo: '+gh.htmlPath);
-        var htmlContent=decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,''))));
+        var htmlContent=cleanStrayArrows(decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,'')))));
         var ghImgSrc=imgSrc;
         if(!file && /^blob:|^data:/i.test(imgSrc)){
           // try to keep existing image path from GitHub HTML
@@ -12480,7 +12426,8 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         var oldName=(pair.vn.getAttribute('data-game-name')||'').trim();
         htmlContent=replaceCardInHtml(htmlContent,'new-hacks-vn',selectedGameKey,oldName,vnCard);
         htmlContent=replaceCardInHtml(htmlContent,'new-hacks-eng',selectedGameKey,oldName,enCard);
-        await ghPutFile(gh,gh.htmlPath,b64FromUtf8(htmlContent),'Edit game: '+nd.name, htmlFile.sha);
+        var putRes=await ghPutFile(gh,gh.htmlPath,b64FromUtf8(htmlContent),'Edit game: '+nd.name, htmlFile.sha);
+        var commitSha=(putRes&&putRes.commit&&putRes.commit.sha)?putRes.commit.sha.slice(0,7):'';
         imgSrc=ghImgSrc;
         usedGithub=true;
       }catch(e){ ghErr=e && e.message ? e.message : String(e); }
@@ -12515,10 +12462,11 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
         showStatus(panelStatus,'Đang cập nhật file HTML trên GitHub...','info');
         var htmlFile=await ghGetFile(gh,gh.htmlPath);
         if(!htmlFile) throw new Error('Không tìm thấy file HTML trong repo: '+gh.htmlPath);
-        var htmlContent=decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,''))));
+        var htmlContent=cleanStrayArrows(decodeURIComponent(escape(atob(String(htmlFile.content||'').replace(/\n/g,'')))));
         htmlContent=removeCardFromHtml(htmlContent,'new-hacks-vn',selectedGameKey,oldName);
         htmlContent=removeCardFromHtml(htmlContent,'new-hacks-eng',selectedGameKey,oldName);
-        await ghPutFile(gh,gh.htmlPath,b64FromUtf8(htmlContent),'Delete game: '+info.name, htmlFile.sha);
+        var putRes=await ghPutFile(gh,gh.htmlPath,b64FromUtf8(htmlContent),'Delete game: '+info.name, htmlFile.sha);
+        var commitSha=(putRes&&putRes.commit&&putRes.commit.sha)?putRes.commit.sha.slice(0,7):'';
 
         // try delete image if it looks like a repo path
         if(imgSrc && !/^https?:|^data:|^blob:/i.test(imgSrc)){
@@ -12543,6 +12491,17 @@ Manage dormitories, improve magical courses and attract elite wizards to increas
     if(usedGithub) showStatus(panelStatus,'Đã xóa game và cập nhật GitHub.\nTên: '+info.name+(commitSha?'\nCommit: '+commitSha:'')+'\nFile: '+gh.htmlPath,'ok');
     else showStatus(panelStatus,'Đã xóa game trên trang hiện tại nhưng CHƯA cập nhật GitHub.\nLý do: '+ghErr+'\nTên: '+info.name,'err');
   }
+
+  function cleanDomStrayArrows(){
+    ['new-hacks-vn','new-hacks-eng'].forEach(function(id){
+      var box=document.getElementById(id);
+      if(!box) return;
+      Array.prototype.slice.call(box.childNodes).forEach(function(n){
+        if(n.nodeType===3 && String(n.nodeValue||'').trim()==='>') n.remove();
+      });
+    });
+  }
+  cleanDomStrayArrows();
 
   function normalizeExistingCardDates(){
     document.querySelectorAll('.new-game-item').forEach(function(card){
